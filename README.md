@@ -46,6 +46,7 @@ bip39-wordlist.js               Official BIP-39 English word list (2048 words)
 main.js                         Service-worker registration (offline support)
 sw.js                           Offline cache (service worker)
 styles.css                      Styles
+_headers                        Hosting headers: tells the CDN not to alter the files
 ```
 
 ## Run locally
