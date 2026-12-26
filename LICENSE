@@ -1,0 +1,42 @@
+KGEN Source-Available License (View-Only)
+Version 1.0 — December 2026
+
+Copyright (c) 2026 KGEN.DEV. All rights reserved.
+
+This repository is published so that anyone can inspect and verify how KGEN
+works — in particular, that passwords are generated locally and never sent
+anywhere. It is source-available, not open source.
+
+1. What you MAY do
+   a. View, read and study the source code.
+   b. Run the code on your own device for the purpose of reviewing, testing
+      or verifying its behaviour.
+   c. Report bugs and security issues, and discuss or quote short excerpts of
+      the code for the purpose of review, commentary or security research.
+   d. Use the official website at https://kgen.dev free of charge for
+      personal and professional purposes.
+
+2. What you may NOT do without prior written permission
+   a. Copy, reproduce or redistribute the code, in whole or in substantial part.
+   b. Modify the code or create derivative works based on it.
+   c. Host, publish or deploy the code, or any derivative of it, as a website,
+      app, extension, library or service.
+   d. Sell, sublicense, rent or otherwise commercialise the code.
+   e. Use the KGEN name, logo or branding.
+
+3. GitHub forks
+   Forking this repository within GitHub, as permitted by GitHub's Terms of
+   Service, does not grant any of the rights withheld in section 2.
+
+4. Third-party material
+   The BIP-39 English word list (bip39-wordlist.js) comes from the BIP-39
+   specification (https://github.com/bitcoin/bips) and remains under its
+   original terms. This license does not restrict that material.
+
+5. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY, INCLUDING ANY LOSS OF FUNDS OR DATA, ARISING FROM THE USE
+   OF THE SOFTWARE OR THE WEBSITE.
+
+For permission requests, open an issue in this repository.

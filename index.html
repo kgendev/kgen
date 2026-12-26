@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Content-Security-Policy: this page is not allowed to open ANY network connection
+       (connect-src 'none', form-action 'none') and may only load its own files.
+       Even if someone tampered with the code, the browser would block it from sending
+       a generated password anywhere. Verify in DevTools → Network. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+
+  <title>KGEN — Free Secure Password Generator · Private &amp; Offline</title>
+  <meta name="description" content="Generate strong passwords, passphrases, PINs and BIP-39 mnemonics entirely in your browser. Free, works offline, no account, no tracking, nothing ever leaves your device.">
+  <meta name="author" content="KGEN">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://kgen.dev/">
+  <meta name="theme-color" content="#020617">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KGEN">
+  <meta property="og:title" content="KGEN — Free Secure Password Generator">
+  <meta property="og:description" content="Strong passwords generated locally in your browser. Works offline. No account. No tracking. Nothing leaves your device.">
+  <meta property="og:url" content="https://kgen.dev/">
+  <meta property="og:image" content="https://kgen.dev/preview.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KGEN — Free Secure Password Generator">
+  <meta name="twitter:description" content="Generate strong passwords locally. Your passwords never leave your device.">
+  <meta name="twitter:image" content="https://kgen.dev/preview.png">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css?v=1.23.0" />
+  <style>
+    /* History panel — inline to ensure correct rendering */
+    #history_list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .hist-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 15px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.11);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .hist-item:hover { background: rgba(255,255,255,0.12); }
+    .hist-index {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      min-width: 20px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .hist-index::after { content: "."; }
+    .hist-pwd {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: rgba(255,255,255,0.92);
+      flex: 1;
+    }
+    .hist-item.hist-copied { background: rgba(34,197,94,0.15); border-color: #22c55e; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KGEN",
+    "softwareVersion": "1.23.0",
+    "operatingSystem": "Windows, macOS, Linux, iOS, Android",
+    "applicationCategory": "SecurityApplication",
+    "description": "KGEN is a client-side password generator that runs entirely in your browser and works offline. No storage, no tracking, no server. Generate grouped passwords, passphrases, PINs and BIP-39 mnemonics.",
+    "url": "https://kgen.dev/",
+    "image": "https://kgen.dev/preview.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to generator</a>
+
+  <header class="header" style="display:flex;justify-content:center;">
+    <div class="brand" style="display:flex;align-items:center;justify-content:center;gap:18px;">
+      <img class="brand-logo" src="logo.png" alt="KGEN logo" />
+      <h1 class="brand-text">
+        <span class="brand-title">KGEN</span>
+        <span class="brand-subtitle">Local Password Generator</span>
+      </h1>
+    </div>
+  </header>
+
+  <ul class="trust-row" aria-label="Privacy guarantees">
+    <li>✓ 100% in your browser</li>
+    <li>✓ Works offline</li>
+    <li>✓ No account</li>
+    <li>✓ No tracking</li>
+  </ul>
+
+  <main class="container" id="main" tabindex="-1">
+    <div class="content-wrapper">
+
+    <section class="panel app-panel" aria-labelledby="generator-settings-title">
+      <div class="panel-header compact-header">
+        <div>
+          <h2 class="panel-title" id="generator-settings-title">Settings</h2>
+          <div class="panel-subtitle"></div>
+        </div>
+        <a class="help-link" href="/help/">Help</a>
+      </div>
+
+      <fieldset class="radio-group">
+        <legend class="group-title">Format</legend>
+        <div class="format-row">
+          <label><input type="radio" name="selecttype" value="group" checked> Grouped</label>
+          <label><input type="radio" name="selecttype" value="words"> Passphrase</label>
+          <label><input type="radio" name="selecttype" value="numeric"> PIN</label>
+          <label><input type="radio" name="selecttype" value="bip39"> BIP-39</label>
+        </div>
+        <div id="passphrase_mode_row" role="radiogroup" aria-label="Passphrase mode" style="display:none;margin-top:10px;">
+          <label><input type="radio" name="passphrasemode" value="random" checked><span>Random</span></label>
+          <label><input type="radio" name="passphrasemode" value="story"><span>Story</span></label>
+        </div>
+        <p id="passphrase_mode_hint" class="mode-hint" style="display:none;"></p>
+        <div id="crypto_warning_banner" role="alert" style="display:none;margin-top:10px;padding:12px 14px;border-radius:8px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.55);font-size:13px;line-height:1.55;color:rgba(255,255,255,0.9);">
+          <strong style="color:#fca5a5;">⚠ Real wallet recovery phrase.</strong> Anyone who has these words can take your funds.
+          <ul style="margin:6px 0 0 18px;padding:0;">
+            <li>Write it down by hand and store it offline.</li>
+            <li>Never screenshot it or save it to cloud storage.</li>
+            <li>For your safety it is <strong>never</strong> saved to History, and Batch is disabled.</li>
+          </ul>
+        </div>
+      </fieldset>
+
+      <div class="setting-group">
+        <fieldset class="radio-group">
+          <legend class="group-title">Length</legend>
+          <label id="len-label0-row" style="display:none;"><input type="radio" name="selectlength" value="length0"> <span>4 digits</span></label>
+          <label><input type="radio" name="selectlength" value="length1"> <span id="len-label1">Short — 6 chars</span></label>
+          <label><input type="radio" name="selectlength" value="length2"> <span id="len-label2">Medium — 12 chars</span></label>
+          <label><input type="radio" name="selectlength" value="length3" checked> <span id="len-label3">Long — 18 chars</span></label>
+          <label id="len-label4-row"><input type="radio" name="selectlength" value="length4"> <span id="len-label4">Ultra — 24 chars</span></label>
+        </fieldset>
+      </div>
+
+      <div class="setting-group" id="separator_panel">
+        <fieldset class="radio-group symbol-group">
+          <legend class="group-title">Separator</legend>
+          <div class="symbol-row">
+            <span class="symbol-label">Common</span>
+            <label><input type="radio" name="symbol" value="-" checked>Dash</label>
+            <label><input type="radio" name="symbol" value="@">At</label>
+            <label><input type="radio" name="symbol" value="_">Underscore</label>
+            <label><input type="radio" name="symbol" value="$">Dollar</label>
+            <label><input type="radio" name="symbol" value=" ">Space</label>
+            <label><input type="radio" name="symbol" value="">None</label>
+          </div>
+          <div class="symbol-row extended-row">
+            <span class="symbol-label">Extended</span>
+            <label><input type="radio" name="symbol" value="#">Hash</label>
+            <label><input type="radio" name="symbol" value="%">Percent</label>
+            <label><input type="radio" name="symbol" value="&">Ampersand</label>
+            <label><input type="radio" name="symbol" value="*">Asterisk</label>
+            <label><input type="radio" name="symbol" value="!">Exclamation</label>
+          </div>
+          <div class="symbol-row">
+            <span class="symbol-label">Custom:</span>
+            <label><input type="radio" name="symbol" value="custom" aria-label="Custom separator"></label>
+            <input type="text" id="symbol_custom" maxlength="1" placeholder="·" inputmode="text" aria-label="Custom separator character" aria-describedby="symbol_custom_hint">
+            <span id="symbol_custom_hint" style="font-size:12px;color:rgba(255,255,255,0.4);">Enter any single character</span>
+          </div>
+        </fieldset>
+      </div>
+
+      <div style="display:flex;gap:10px;">
+        <button class="primary-btn" id="generate_btn" type="button" aria-keyshortcuts="G" style="flex:6;padding:11px 16px;font-size:15px;">Generate</button>
+        <button class="primary-btn" id="generate_batch_btn" type="button" aria-keyshortcuts="B" style="flex:4;background:linear-gradient(90deg,#075985,#0369a1);white-space:nowrap;padding:11px 12px;font-size:13px;">Batch × 10</button>
+      </div>
+      <p id="batch_off_note" class="batch-off-note" style="display:none;">Batch is off for wallet recovery phrases — generate one at a time.</p>
+      <p class="shortcut-hint">Shortcuts: <kbd>G</kbd> generate · <kbd>C</kbd> copy · <kbd>B</kbd> batch</p>
+      <style>
+        @media(max-width:600px){
+          #generate_btn{flex:6 !important;}
+          #generate_batch_btn{flex:4 !important;}
+        }
+      </style>
+
+    </section>
+
+    <section class="panel" aria-labelledby="result-strength-title">
+      <h2 class="result-title sr-only" id="result-strength-title">Generated Password</h2>
+      <div class="password-box" id="password_box" role="button" tabindex="0" aria-label="Generated password. Press Enter to copy." aria-describedby="password_text" style="cursor:pointer;">
+        <div class="password-text" id="password_text">—</div>
+      </div>
+
+      <div class="strength-bar" aria-hidden="true">
+        <div class="strength-bar-inner" id="strength_bar_inner"></div>
+      </div>
+
+      <div class="result-actions">
+        <button id="copy_btn" type="button" class="copy-btn" aria-keyshortcuts="C">Copy</button>
+      </div>
+      <div id="copy_status" class="sr-only" role="status" aria-live="polite"></div>
+
+      <div class="meta-line" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;">
+        <div>
+          <span class="dot" id="label_dot" aria-hidden="true"></span>
+          <strong id="complexity_text">—</strong>
+          <span class="meta-sep">·</span>
+          <span id="entropy_text" title="Exact entropy of how this password was generated">—</span>
+          <span class="meta-sep">·</span>
+          <span class="muted">Crack time<sup>*</sup>:</span>
+          <span id="crack_time_text">—</span>
+        </div>
+      </div>
+      <p class="crack-footnote">* Average time for an offline attacker making 10 billion guesses per second who knows exactly how KGEN builds passwords. A rough model, not a guarantee.</p>
+    </section>
+
+    <section class="panel history-panel" aria-labelledby="history-title">
+      <h2 id="history-title">History <span id="history_count">0</span></h2>
+      <p class="history-note">Kept in this tab's memory only — gone when you reload or close the page. Click an entry to copy it.</p>
+      <label class="history-toggle"><input type="checkbox" id="history_autosave" checked> Save new passwords to History</label>
+      <p id="history_crypto_note" class="history-crypto-note" style="display:none;">🔒 Wallet recovery phrases are never saved here.</p>
+      <div id="history_list"></div>
+      <div class="history-actions">
+        <button id="copy_all_btn" type="button" class="ghost-btn">Copy All</button>
+        <button id="clear_history_btn" type="button" class="ghost-btn"><span aria-hidden="true">🗑</span> Clear History</button>
+      </div>
+    </section>
+
+    </div><!-- end content-wrapper -->
+  </main>
+
+  <footer class="footer">
+    <a class="footer-link" href="/help/">Help</a> · Guides: <a class="footer-link" href="/passphrase-generator/">Passphrases</a> · <a class="footer-link" href="/pin-generator/">PINs</a> · <a class="footer-link" href="/bip39-generator/">BIP-39</a><br>
+    © 2026 KGEN.DEV · v1.23.0<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
+  </footer>
+
+  <script src="words.js?v=1.23.0"></script>
+  <script src="bip39-wordlist.js?v=1.23.0"></script>
+  <script src="generator.js?v=1.23.0"></script>
+  <script src="main.js?v=1.23.0"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Content-Security-Policy: this page is not allowed to open ANY network connection
+       (connect-src 'none', form-action 'none') and may only load its own files.
+       Even if someone tampered with the code, the browser would block it from sending
+       a generated password anywhere. Verify in DevTools → Network. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+
+  <title>PIN Generator — Random 4 &amp; 6-Digit PINs, 100% Offline | KGEN</title>
+  <meta name="description" content="Generate truly random 4, 6, 12, 18 or 24-digit PINs in your browser. No birthdays, no patterns, honest strength in bits. No tracking, works offline.">
+  <meta name="author" content="KGEN">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://kgen.dev/pin-generator/">
+  <meta name="theme-color" content="#020617">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KGEN">
+  <meta property="og:title" content="KGEN PIN Generator — random, private, offline">
+  <meta property="og:description" content="Generate truly random 4, 6, 12, 18 or 24-digit PINs in your browser. No birthdays, no patterns, honest strength in bits. No tracking, works offline.">
+  <meta property="og:url" content="https://kgen.dev/pin-generator/">
+  <meta property="og:image" content="https://kgen.dev/preview.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KGEN PIN Generator — random, private, offline">
+  <meta name="twitter:description" content="Generate truly random 4, 6, 12, 18 or 24-digit PINs in your browser. No birthdays, no patterns, honest strength in bits. No tracking, works offline.">
+  <meta name="twitter:image" content="https://kgen.dev/preview.png">
+
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link rel="apple-touch-icon" href="../icon-192.png" />
+  <link rel="stylesheet" href="../styles.css?v=1.23.0" />
+  <style>
+    /* History panel — inline to ensure correct rendering */
+    #history_list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .hist-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 15px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.11);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .hist-item:hover { background: rgba(255,255,255,0.12); }
+    .hist-index {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      min-width: 20px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .hist-index::after { content: "."; }
+    .hist-pwd {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: rgba(255,255,255,0.92);
+      flex: 1;
+    }
+    .hist-item.hist-copied { background: rgba(34,197,94,0.15); border-color: #22c55e; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PIN Generator — KGEN",
+    "url": "https://kgen.dev/pin-generator/",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "isPartOf": { "@type": "WebSite", "name": "KGEN", "url": "https://kgen.dev/" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to generator</a>
+
+  <header class="header" style="display:flex;justify-content:center;">
+    <div class="brand" style="display:flex;align-items:center;justify-content:center;gap:18px;">
+      <img class="brand-logo" src="../logo.png" alt="KGEN logo" />
+      <h1 class="brand-text">
+        <span class="brand-title">KGEN</span>
+        <span class="brand-subtitle">PIN Generator</span>
+      </h1>
+    </div>
+  </header>
+
+  <ul class="trust-row" aria-label="Privacy guarantees">
+    <li>✓ 100% in your browser</li>
+    <li>✓ Works offline</li>
+    <li>✓ No account</li>
+    <li>✓ No tracking</li>
+  </ul>
+
+  <p class="page-intro">Random numeric PINs with no birthdays, patterns or favourites — from <strong>4</strong> to <strong>24</strong> digits. Generated on your device; nothing is ever sent anywhere.</p>
+
+  <main class="container" id="main" tabindex="-1">
+    <div class="content-wrapper">
+
+    <section class="panel app-panel" aria-labelledby="generator-settings-title">
+      <div class="panel-header compact-header">
+        <div>
+          <h2 class="panel-title" id="generator-settings-title">Settings</h2>
+          <div class="panel-subtitle"></div>
+        </div>
+        <a class="help-link" href="/help/">Help</a>
+      </div>
+
+      <fieldset class="radio-group">
+        <legend class="group-title">Format</legend>
+        <div class="format-row">
+          <label><input type="radio" name="selecttype" value="group"> Grouped</label>
+          <label><input type="radio" name="selecttype" value="words"> Passphrase</label>
+          <label><input type="radio" name="selecttype" value="numeric" checked> PIN</label>
+          <label><input type="radio" name="selecttype" value="bip39"> BIP-39</label>
+        </div>
+        <div id="passphrase_mode_row" role="radiogroup" aria-label="Passphrase mode" style="display:none;margin-top:10px;">
+          <label><input type="radio" name="passphrasemode" value="random" checked><span>Random</span></label>
+          <label><input type="radio" name="passphrasemode" value="story"><span>Story</span></label>
+        </div>
+        <p id="passphrase_mode_hint" class="mode-hint" style="display:none;"></p>
+        <div id="crypto_warning_banner" role="alert" style="display:none;margin-top:10px;padding:12px 14px;border-radius:8px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.55);font-size:13px;line-height:1.55;color:rgba(255,255,255,0.9);">
+          <strong style="color:#fca5a5;">⚠ Real wallet recovery phrase.</strong> Anyone who has these words can take your funds.
+          <ul style="margin:6px 0 0 18px;padding:0;">
+            <li>Write it down by hand and store it offline.</li>
+            <li>Never screenshot it or save it to cloud storage.</li>
+            <li>For your safety it is <strong>never</strong> saved to History, and Batch is disabled.</li>
+          </ul>
+        </div>
+      </fieldset>
+
+      <div class="setting-group">
+        <fieldset class="radio-group">
+          <legend class="group-title">Length</legend>
+          <label id="len-label0-row"><input type="radio" name="selectlength" value="length0"> <span>4 digits</span></label>
+          <label><input type="radio" name="selectlength" value="length1" checked> <span id="len-label1">Short — 6 chars</span></label>
+          <label><input type="radio" name="selectlength" value="length2"> <span id="len-label2">Medium — 12 chars</span></label>
+          <label><input type="radio" name="selectlength" value="length3"> <span id="len-label3">Long — 18 chars</span></label>
+          <label id="len-label4-row"><input type="radio" name="selectlength" value="length4"> <span id="len-label4">Ultra — 24 chars</span></label>
+        </fieldset>
+      </div>
+
+      <div class="setting-group" id="separator_panel">
+        <fieldset class="radio-group symbol-group">
+          <legend class="group-title">Separator</legend>
+          <div class="symbol-row">
+            <span class="symbol-label">Common</span>
+            <label><input type="radio" name="symbol" value="-">Dash</label>
+            <label><input type="radio" name="symbol" value="@">At</label>
+            <label><input type="radio" name="symbol" value="_">Underscore</label>
+            <label><input type="radio" name="symbol" value="$">Dollar</label>
+            <label><input type="radio" name="symbol" value=" ">Space</label>
+            <label><input type="radio" name="symbol" value="" checked>None</label>
+          </div>
+          <div class="symbol-row extended-row">
+            <span class="symbol-label">Extended</span>
+            <label><input type="radio" name="symbol" value="#">Hash</label>
+            <label><input type="radio" name="symbol" value="%">Percent</label>
+            <label><input type="radio" name="symbol" value="&">Ampersand</label>
+            <label><input type="radio" name="symbol" value="*">Asterisk</label>
+            <label><input type="radio" name="symbol" value="!">Exclamation</label>
+          </div>
+          <div class="symbol-row">
+            <span class="symbol-label">Custom:</span>
+            <label><input type="radio" name="symbol" value="custom" aria-label="Custom separator"></label>
+            <input type="text" id="symbol_custom" maxlength="1" placeholder="·" inputmode="text" aria-label="Custom separator character" aria-describedby="symbol_custom_hint">
+            <span id="symbol_custom_hint" style="font-size:12px;color:rgba(255,255,255,0.4);">Enter any single character</span>
+          </div>
+        </fieldset>
+      </div>
+
+      <div style="display:flex;gap:10px;">
+        <button class="primary-btn" id="generate_btn" type="button" aria-keyshortcuts="G" style="flex:6;padding:11px 16px;font-size:15px;">Generate</button>
+        <button class="primary-btn" id="generate_batch_btn" type="button" aria-keyshortcuts="B" style="flex:4;background:linear-gradient(90deg,#075985,#0369a1);white-space:nowrap;padding:11px 12px;font-size:13px;">Batch × 10</button>
+      </div>
+      <p id="batch_off_note" class="batch-off-note" style="display:none;">Batch is off for wallet recovery phrases — generate one at a time.</p>
+      <p class="shortcut-hint">Shortcuts: <kbd>G</kbd> generate · <kbd>C</kbd> copy · <kbd>B</kbd> batch</p>
+      <style>
+        @media(max-width:600px){
+          #generate_btn{flex:6 !important;}
+          #generate_batch_btn{flex:4 !important;}
+        }
+      </style>
+
+    </section>
+
+    <section class="panel" aria-labelledby="result-strength-title">
+      <h2 class="result-title sr-only" id="result-strength-title">Generated Password</h2>
+      <div class="password-box" id="password_box" role="button" tabindex="0" aria-label="Generated password. Press Enter to copy." aria-describedby="password_text" style="cursor:pointer;">
+        <div class="password-text" id="password_text">—</div>
+      </div>
+
+      <div class="strength-bar" aria-hidden="true">
+        <div class="strength-bar-inner" id="strength_bar_inner"></div>
+      </div>
+
+      <div class="result-actions">
+        <button id="copy_btn" type="button" class="copy-btn" aria-keyshortcuts="C">Copy</button>
+      </div>
+      <div id="copy_status" class="sr-only" role="status" aria-live="polite"></div>
+
+      <div class="meta-line" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;">
+        <div>
+          <span class="dot" id="label_dot" aria-hidden="true"></span>
+          <strong id="complexity_text">—</strong>
+          <span class="meta-sep">·</span>
+          <span id="entropy_text" title="Exact entropy of how this password was generated">—</span>
+          <span class="meta-sep">·</span>
+          <span class="muted">Crack time<sup>*</sup>:</span>
+          <span id="crack_time_text">—</span>
+        </div>
+      </div>
+      <p class="crack-footnote">* Average time for an offline attacker making 10 billion guesses per second who knows exactly how KGEN builds passwords. A rough model, not a guarantee.</p>
+    </section>
+
+    <section class="panel history-panel" aria-labelledby="history-title">
+      <h2 id="history-title">History <span id="history_count">0</span></h2>
+      <p class="history-note">Kept in this tab's memory only — gone when you reload or close the page. Click an entry to copy it.</p>
+      <label class="history-toggle"><input type="checkbox" id="history_autosave" checked> Save new passwords to History</label>
+      <p id="history_crypto_note" class="history-crypto-note" style="display:none;">🔒 Wallet recovery phrases are never saved here.</p>
+      <div id="history_list"></div>
+      <div class="history-actions">
+        <button id="copy_all_btn" type="button" class="ghost-btn">Copy All</button>
+        <button id="clear_history_btn" type="button" class="ghost-btn"><span aria-hidden="true">🗑</span> Clear History</button>
+      </div>
+    </section>
+
+    <section class="panel learn-panel article" aria-label="About PINs">
+      <h2>Why use a random PIN?</h2>
+      <p>People are bad at picking numbers. Birthdays, years, repeated digits and keypad patterns such as <code>2580</code> are the first things anyone tries. A random PIN has no story behind it, so there is nothing to guess from.</p>
+
+      <h2>How long should a PIN be?</h2>
+      <p>The strength below is exact — calculated from how KGEN builds the PIN. Each digit adds 3 bits.</p>
+      <table>
+        <thead><tr><th>Length</th><th>Strength</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td>4 digits</td><td>12 bits · Very Weak</td><td>Bank cards and older locks that accept only 4 digits</td></tr>
+          <tr><td>6 digits</td><td>18 bits · Very Weak</td><td>Phones, cards and locks that block repeated tries</td></tr>
+          <tr><td>12 digits</td><td>36 bits · Good</td><td>Devices that accept a longer PIN</td></tr>
+          <tr><td>18 digits</td><td>54 bits · Good</td><td>Digits-only fields where you want more margin</td></tr>
+          <tr><td>24 digits</td><td>72 bits · Strong</td><td>Digits-only secrets that could be attacked offline</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Why does a 6-digit PIN show “Very Weak”?</h2>
+      <p>Because the number is honest. KGEN rates every result against an attacker who can try 10 billion guesses per second, and a short PIN falls instantly to that. In real life a PIN is protected by something else: the phone, card or lock stops accepting guesses after a few wrong tries. <strong>Where there is such a limit, 6 random digits are reasonable. Where there isn't, don't rely on a short PIN</strong> — use a <a href="/">password</a> or a <a href="/passphrase-generator/">passphrase</a> instead.</p>
+
+      <h2>How KGEN makes it</h2>
+      <p>Every digit is chosen with <code>crypto.getRandomValues()</code>, the browser's cryptographically secure random generator, and every digit is equally likely. KGEN uses the digits 2–9 and leaves out 0 and 1, which are easily mistaken for the letters O and l when written down. That makes a 6-digit PIN one of 262,144 possibilities rather than 1,000,000; the strength shown already accounts for it. Digits may repeat.</p>
+      <p>It all happens on your device: the page is technically blocked from sending anything over the network, and it keeps working with Wi-Fi switched off.</p>
+
+      <h2>Tips for using a PIN</h2>
+      <ul>
+        <li>Use the PIN exactly as generated. Changing it to something “easier” brings the patterns back.</li>
+        <li>Don't reuse one PIN for your phone, your bank card and your door.</li>
+        <li>Choose the <em>Dash</em> separator to read a long PIN in groups of three (a 4-digit PIN is never split). Leave the dashes out if the field accepts digits only.</li>
+        <li>Keep PINs you rarely use in a password manager, not on a note next to the device.</li>
+      </ul>
+
+      <h2>FAQ</h2>
+      <h3>Can I make a 4-digit PIN?</h3>
+      <p>Yes — choose <strong>4 digits</strong> under Length. Use it only where nothing longer is accepted, such as a bank card. KGEN picks from 4,096 possibilities (digits 2–9), so it is safe only where the card or device locks after a few wrong tries. If you can choose, take 6 digits: that is 64 times harder to guess.</p>
+      <h3>Does KGEN save my PINs?</h3>
+      <p>No. The History list lives only in this tab's memory and disappears when you reload or close the page. You can also switch History off.</p>
+      <h3>Can I use a PIN as a website password?</h3>
+      <p>Better not. Digits alone are weak for their length; a grouped password or a passphrase is stronger and just as quick to copy.</p>
+
+      <p style="margin-top:18px;">More tools: <a href="/">Password Generator</a> · <a href="/passphrase-generator/">Passphrase Generator</a> · <a href="/pin-generator/">PIN Generator</a> · <a href="/bip39-generator/">BIP-39 Mnemonic Generator</a></p>
+    </section>
+
+    </div><!-- end content-wrapper -->
+  </main>
+
+  <footer class="footer">
+    <a class="footer-link" href="/help/">Help</a> · Guides: <a class="footer-link" href="/passphrase-generator/">Passphrases</a> · <a class="footer-link" href="/pin-generator/">PINs</a> · <a class="footer-link" href="/bip39-generator/">BIP-39</a><br>
+    © 2026 KGEN.DEV · v1.23.0<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
+  </footer>
+
+  <script src="../words.js?v=1.23.0"></script>
+  <script src="../bip39-wordlist.js?v=1.23.0"></script>
+  <script src="../generator.js?v=1.23.0"></script>
+  <script src="../main.js?v=1.23.0"></script>
+</body>
+</html>

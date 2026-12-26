@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://kgen.dev/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://kgen.dev/passphrase-generator/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kgen.dev/pin-generator/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kgen.dev/bip39-generator/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kgen.dev/help/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+</urlset>
