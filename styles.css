@@ -934,6 +934,9 @@ h1.brand-text .brand-title, h1.brand-text .brand-subtitle{display:block}
   flex:none; font-size:13px; color:#93c5fd; text-decoration:none;
   padding:4px 12px; border-radius:999px; border:1px solid rgba(96,165,250,.35);
 }
+.section-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px}
+.article .section-head h2{margin:0}
+.article .section-head .help-link{color:#93c5fd; text-decoration:none; line-height:normal}
 .help-link:hover{background:rgba(37,99,235,.18)}
 .footer{line-height:1.8}
 .crack-line{white-space:nowrap}

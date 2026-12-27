@@ -1,4 +1,4 @@
-// ====== KGEN main.js · v1.25.2 · 2026-12-27 ======
+// ====== KGEN main.js · v1.25.3 · 2026-12-27 ======
 // ── Offline support (PWA) ────────────────────────────────────────
 // Registers sw.js so KGEN keeps working without a network connection.
 // Service workers need https:// or localhost; on file:// this is skipped.

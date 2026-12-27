@@ -1,4 +1,4 @@
-// ====== KGEN generator.js · v1.25.2 · 2026-12-27 ======
+// ====== KGEN generator.js · v1.25.3 · 2026-12-27 ======
 // Original algorithm by the KGEN author (password.html, ~2005).
 // Rewritten for KGEN with modern crypto APIs and grouped A9b format.
 //
