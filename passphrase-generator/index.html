@@ -33,7 +33,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" type="image/png" href="../logo.png" />
   <link rel="apple-touch-icon" href="../icon-192.png" />
-  <link rel="stylesheet" href="../styles.css?v=1.25.0" />
+  <link rel="stylesheet" href="../styles.css?v=1.25.1" />
   <style>
     /* History panel — inline to ensure correct rendering */
     #history_list {
@@ -244,16 +244,15 @@
 
     <section class="panel learn-panel article" aria-label="About passphrases">
       <h2>What is a passphrase?</h2>
-      <p>A passphrase is a password made of whole words, like <code>river-candle-orbit-velvet-shy-harbor-mint-tulip</code>. Because each word is picked at random from a large list, a passphrase can be just as strong as a jumble of symbols — while being far easier to remember, read aloud and type on a phone.</p>
+      <p>A passphrase is a password made of whole words (example: <code>river-candle-orbit-velvet-shy-harbor-mint-tulip</code>). With enough random words it is as strong as a jumble of symbols, and easier to remember and type.</p>
 
       <h2>Random or Story?</h2>
       <ul>
         <li><strong>Random</strong> picks unrelated common English words. No word repeats.</li>
-        <li><strong>Story</strong> builds little scenes with the pattern <em>adjective · noun · verb · adjective · noun</em>, e.g. <code>tiny elephant forgot purple umbrella</code>. The picture in your head makes it much easier to remember, at almost the same strength per word.</li>
+        <li><strong>Story</strong> gives words that read like a short sentence: <em>adjective · noun · verb · adjective · noun</em> (example: <code>tiny elephant forgot purple umbrella</code>). Easier to remember, at almost the same strength per word.</li>
       </ul>
 
       <h2>How many words do you need?</h2>
-      <p>The strength below is exact — calculated from how KGEN builds the passphrase, not estimated from its length.</p>
       <table>
         <thead><tr><th>Length</th><th>Random</th><th>Story</th></tr></thead>
         <tbody>
@@ -263,26 +262,18 @@
           <tr><td>Ultra</td><td>24 words · 212.0 bits</td><td>25 words · 173.3 bits</td></tr>
         </tbody>
       </table>
-      <p>For everyday accounts, <strong>Medium</strong> (about 70 bits) is plenty. For something that protects everything else — your password-manager master password, your computer login or your email — choose <strong>Long</strong>.</p>
+      <p><strong>Medium</strong> is enough for everyday accounts. Choose <strong>Long</strong> for a master password, computer login or email.</p>
 
       <h2>How KGEN makes it</h2>
-      <p>Every word is chosen with <code>crypto.getRandomValues()</code>, the browser's cryptographically secure random generator, using rejection sampling so every word is exactly equally likely. It all happens on your device: the page is technically blocked from sending anything over the network, and it keeps working with Wi-Fi switched off.</p>
-
-      <h2>Tips for using a passphrase</h2>
-      <ul>
-        <li>Use the words exactly as generated. Swapping in “meaningful” words makes it weaker.</li>
-        <li>Use a different passphrase for every important account.</li>
-        <li>If a site demands a capital letter or a symbol, switch to the <em>Random</em> format, which always contains both, or simply capitalise the first word — it won't make it weaker.</li>
-        <li>A password manager can remember the rest for you; a passphrase is ideal as the one password you do have to remember.</li>
-      </ul>
+      <p>Every word is chosen with <code>crypto.getRandomValues()</code>, the browser's secure random generator, so every word is equally likely. The page is blocked from sending anything over the network and works offline.</p>
 
       <h2>FAQ</h2>
       <h3>Is a passphrase better than a random password?</h3>
-      <p>Not stronger by nature — strength depends only on the number of possible outcomes. A passphrase is easier to remember and type for the same strength, which is why it's ideal for passwords you have to enter by hand.</p>
+      <p>Not stronger, but easier to remember and type at the same strength.</p>
       <h3>Does KGEN save my passphrases?</h3>
-      <p>No. The History list lives only in this tab's memory and disappears when you reload or close the page. You can also switch History off.</p>
+      <p>No. History is kept only in this tab and is gone when you reload or close it.</p>
       <h3>Can I trust the strength number?</h3>
-      <p>Yes — it assumes the attacker knows exactly how KGEN works and which word list it uses, so it is the honest, worst-case number.</p>
+      <p>Yes. It is exact, and assumes the attacker knows how KGEN works and which word list it uses.</p>
 
       <p style="margin-top:18px;">More tools: <a href="/">Password Generator</a> · <a href="/passphrase-generator/">Passphrase Generator</a> · <a href="/pin-generator/">PIN Generator</a> · <a href="/bip39-generator/">BIP-39 Mnemonic Generator</a></p>
     </section>
@@ -292,12 +283,12 @@
 
   <footer class="footer">
     <a class="footer-link" href="/help/">Help</a> · Guides: <a class="footer-link" href="/passphrase-generator/">Passphrases</a> · <a class="footer-link" href="/pin-generator/">PINs</a> · <a class="footer-link" href="/bip39-generator/">BIP-39</a><br>
-    © 2026 KGEN.DEV · v1.25.0<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
+    © 2026 KGEN.DEV · v1.25.1<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
   </footer>
 
-  <script src="../words.js?v=1.25.0"></script>
-  <script src="../bip39-wordlist.js?v=1.25.0"></script>
-  <script src="../generator.js?v=1.25.0"></script>
-  <script src="../main.js?v=1.25.0"></script>
+  <script src="../words.js?v=1.25.1"></script>
+  <script src="../bip39-wordlist.js?v=1.25.1"></script>
+  <script src="../generator.js?v=1.25.1"></script>
+  <script src="../main.js?v=1.25.1"></script>
 </body>
 </html>

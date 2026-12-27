@@ -1,4 +1,4 @@
-// ====== KGEN generator.js · v1.25.0 · 2026-12-27 ======
+// ====== KGEN generator.js · v1.25.1 · 2026-12-27 ======
 // Original algorithm by the KGEN author (password.html, ~2005).
 // Rewritten for KGEN with modern crypto APIs and grouped A9b format.
 //
@@ -196,14 +196,15 @@ function generateGroupedPassword(lengthKey) {
 // ── Generate Random password (default format) ────────────────────
 // Every position is drawn independently from all 63 characters, so nothing
 // has a fixed place. If a kind is missing, there are fewer than two symbols
-// or the first character is a symbol (some sites reject that), the whole password is redrawn; no character is ever patched in,
+// or the first character is not a letter, the whole password is redrawn; no character is ever patched in,
 // so every valid password stays equally likely.
 function generateRandomPassword(lengthKey) {
   const count = RANDOM_LENGTHS[lengthKey] || 18;
   const pool  = RANDOM_CLASSES.map(c => c.pool).join("");
+  const LETTERS = UPPER_POOL + LOWER_POOL;
   for (;;) {
     const chars = Array.from({ length: count }, () => pool[randIndex(pool.length)]);
-    const ok = !SYMBOL_POOL.includes(chars[0]) && RANDOM_CLASSES.every(c => chars.filter(ch => c.pool.includes(ch)).length >= c.min);
+    const ok = LETTERS.includes(chars[0]) && RANDOM_CLASSES.every(c => chars.filter(ch => c.pool.includes(ch)).length >= c.min);
     if (ok) return chars; // returns array
   }
 }
@@ -307,7 +308,7 @@ async function generateCryptoMnemonic(lengthKey) {
 //
 //   Mixed (the Random format): every string of n characters from the 63
 //             allowed ones that has the required minimum of each kind and
-//             does not start with a symbol
+//             starts with a letter
 //             → log2(number of such strings), counted exactly
 //   Grouped (n groups): 2n distinct letter bases out of 23, ordered
 //                       (case is fixed by position) × n distinct digits
@@ -326,11 +327,13 @@ function log2Perm(n, k) {
   return bits;
 }
 
-// Random passwords of n characters: all strings that meet the minimums, less
-// those starting with a symbol (that symbol × a rest needing one fewer).
+// Random passwords of n characters: a first letter (capital or small) × every
+// rest of n-1 characters that still meets the minimums, one fewer of that kind.
 function countRandomPasswords(n) {
-  const rest = RANDOM_CLASSES.map(c => c.pool === SYMBOL_POOL ? { pool: c.pool, min: c.min - 1 } : c);
-  return countStrings(n, RANDOM_CLASSES) - SYMBOL_POOL.length * countStrings(n - 1, rest);
+  return [UPPER_POOL, LOWER_POOL].reduce((sum, first) => {
+    const rest = RANDOM_CLASSES.map(c => c.pool === first ? { pool: c.pool, min: c.min - 1 } : c);
+    return sum + first.length * countStrings(n - 1, rest);
+  }, 0);
 }
 
 // How many strings of n characters have the minimum of each kind in classes.
@@ -829,7 +832,7 @@ function updateCryptoModeUI() {
   if (hint) {
     const hints = {
       random: "Random unrelated common English words. No word repeats.",
-      story:  "Builds little scenes you can picture: adjective · noun · verb · adjective · noun — e.g. “tiny elephant forgot purple umbrella”.",
+      story:  "Words that read like a short sentence: adjective · noun · verb · adjective · noun (example: tiny elephant forgot purple umbrella).",
     };
     hint.textContent = (typeKey === "words" && hints[modeKey]) ? hints[modeKey] : "";
     hint.style.display = hint.textContent ? "" : "none";

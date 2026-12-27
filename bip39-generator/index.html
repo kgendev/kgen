@@ -33,7 +33,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" type="image/png" href="../logo.png" />
   <link rel="apple-touch-icon" href="../icon-192.png" />
-  <link rel="stylesheet" href="../styles.css?v=1.25.0" />
+  <link rel="stylesheet" href="../styles.css?v=1.25.1" />
   <style>
     /* History panel — inline to ensure correct rendering */
     #history_list {
@@ -251,7 +251,7 @@
         <li><strong>Whoever has the words has the money.</strong> Write them on paper, by hand. Never type them into a website, chat, email or note app, and never photograph them.</li>
         <li><strong>The safest seed is one your hardware wallet creates itself.</strong> If you own a hardware wallet, let it generate the seed. Use KGEN when you need a standards-compliant phrase in other situations — for example on an offline computer, for a paper wallet, or to learn and test.</li>
         <li><strong>Go offline before generating.</strong> Load this page once, switch off Wi-Fi, then generate. KGEN works fully offline.</li>
-        <li><strong>KGEN never stores it.</strong> In this mode the phrase is never added to History (not even on request) and Batch is disabled. Close the tab when you're done.</li>
+        <li><strong>KGEN never stores it.</strong> The phrase is never added to History, and Batch is off.</li>
         <li>No legitimate service will ever ask you for your recovery phrase. KGEN never will.</li>
       </ul>
 
@@ -276,7 +276,7 @@
       <h3>12 or 24 words?</h3>
       <p>Both are secure: 128 bits of entropy is already far beyond any brute-force attack. 24 words is the default on many hardware wallets; 12 words is common in software wallets and quicker to write down. Check which lengths your wallet accepts.</p>
       <h3>Can the same word appear twice?</h3>
-      <p>No. In every 12, 18 or 24-word phrase KGEN creates, all the words are different. If a word comes up twice, KGEN discards the whole phrase and draws a new one, so the result is still a standard BIP-39 phrase. (This lowers the strength by 0.2 bits or less, already included in the number shown. Other wallets may repeat a word; those phrases are valid too.)</p>
+      <p>Not in KGEN. If a word comes up twice, the whole phrase is discarded and drawn again, so it is still a standard BIP-39 phrase. Phrases from other wallets may repeat a word; those are valid too.</p>
       <h3>Why can't I just pick my own last word?</h3>
       <p>The last word contains the checksum. Wallets use it to detect typos, so only certain last words are valid.</p>
       <h3>Can I add an extra passphrase?</h3>
@@ -290,12 +290,12 @@
 
   <footer class="footer">
     <a class="footer-link" href="/help/">Help</a> · Guides: <a class="footer-link" href="/passphrase-generator/">Passphrases</a> · <a class="footer-link" href="/pin-generator/">PINs</a> · <a class="footer-link" href="/bip39-generator/">BIP-39</a><br>
-    © 2026 KGEN.DEV · v1.25.0<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
+    © 2026 KGEN.DEV · v1.25.1<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
   </footer>
 
-  <script src="../words.js?v=1.25.0"></script>
-  <script src="../bip39-wordlist.js?v=1.25.0"></script>
-  <script src="../generator.js?v=1.25.0"></script>
-  <script src="../main.js?v=1.25.0"></script>
+  <script src="../words.js?v=1.25.1"></script>
+  <script src="../bip39-wordlist.js?v=1.25.1"></script>
+  <script src="../generator.js?v=1.25.1"></script>
+  <script src="../main.js?v=1.25.1"></script>
 </body>
 </html>

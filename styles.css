@@ -922,6 +922,7 @@ h1.brand-text .brand-title, h1.brand-text .brand-subtitle{display:block}
 .article :target, .article[id]:target{scroll-margin-top:16px}
 .article ul ul{margin-top:4px}
 .article table{display:block; overflow-x:auto}
+.article .nb{white-space:nowrap}
 .article .nowrap-table th, .article .nowrap-table td{white-space:nowrap}
 .footer-link{color:rgba(147,197,253,.85); text-decoration:none}
 .footer-link:hover{text-decoration:underline}

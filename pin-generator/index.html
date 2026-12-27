@@ -33,7 +33,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" type="image/png" href="../logo.png" />
   <link rel="apple-touch-icon" href="../icon-192.png" />
-  <link rel="stylesheet" href="../styles.css?v=1.25.0" />
+  <link rel="stylesheet" href="../styles.css?v=1.25.1" />
   <style>
     /* History panel — inline to ensure correct rendering */
     #history_list {
@@ -244,10 +244,9 @@
 
     <section class="panel learn-panel article" aria-label="About PINs">
       <h2>Why use a random PIN?</h2>
-      <p>People are bad at picking numbers. Birthdays, years, repeated digits and keypad patterns such as <code>2580</code> are the first things anyone tries. A random PIN has no story behind it, so there is nothing to guess from.</p>
+      <p>Birthdays, years, repeated digits and keypad patterns such as <code>2580</code> are the first things anyone tries. A random PIN has no pattern to guess.</p>
 
       <h2>How long should a PIN be?</h2>
-      <p>The strength below is exact — calculated from how KGEN builds the PIN. Each digit adds 3 bits.</p>
       <table>
         <thead><tr><th>Length</th><th>Strength</th><th>Use it for</th></tr></thead>
         <tbody>
@@ -260,27 +259,19 @@
       </table>
 
       <h2>Why does a 6-digit PIN show “Very Weak”?</h2>
-      <p>Because the number is honest. KGEN rates every result against an attacker who can try 10 billion guesses per second, and a short PIN falls instantly to that. In real life a PIN is protected by something else: the phone, card or lock stops accepting guesses after a few wrong tries. <strong>Where there is such a limit, 6 random digits are reasonable. Where there isn't, don't rely on a short PIN</strong> — use a <a href="/">password</a> or a <a href="/passphrase-generator/">passphrase</a> instead.</p>
+      <p>KGEN assumes 10 billion guesses per second, and a short PIN falls to that at once. In real life the phone, card or lock stops after a few wrong tries. <strong>Where there is such a limit, 6 random digits are reasonable. Where there isn't, don't rely on a short PIN</strong> — use a <a href="/">password</a> or a <a href="/passphrase-generator/">passphrase</a> instead.</p>
 
       <h2>How KGEN makes it</h2>
-      <p>Every digit is chosen with <code>crypto.getRandomValues()</code>, the browser's cryptographically secure random generator, and every digit is equally likely. KGEN uses the digits 2–9 and leaves out 0 and 1, which are easily mistaken for the letters O and l when written down. That makes a 6-digit PIN one of 262,144 possibilities rather than 1,000,000; the strength shown already accounts for it. Digits may repeat.</p>
-      <p>It all happens on your device: the page is technically blocked from sending anything over the network, and it keeps working with Wi-Fi switched off.</p>
-
-      <h2>Tips for using a PIN</h2>
-      <ul>
-        <li>Use the PIN exactly as generated. Changing it to something “easier” brings the patterns back.</li>
-        <li>Don't reuse one PIN for your phone, your bank card and your door.</li>
-        <li>Choose the <em>Dash</em> separator to read a long PIN in groups of three (a 4-digit PIN is never split). Leave the dashes out if the field accepts digits only.</li>
-        <li>Keep PINs you rarely use in a password manager, not on a note next to the device.</li>
-      </ul>
+      <p>Every digit is chosen with <code>crypto.getRandomValues()</code>, the browser's secure random generator. KGEN uses the digits 2–9 and leaves out 0 and 1, which are easy to misread. The strength shown accounts for that. Digits may repeat.</p>
+      <p>The page is blocked from sending anything over the network and works offline.</p>
 
       <h2>FAQ</h2>
       <h3>Can I make a 4-digit PIN?</h3>
-      <p>Yes — choose <strong>4 digits</strong> under Length. Use it only where nothing longer is accepted, such as a bank card. KGEN picks from 4,096 possibilities (digits 2–9), so it is safe only where the card or device locks after a few wrong tries. If you can choose, take 6 digits: that is 64 times harder to guess.</p>
+      <p>Yes — choose <strong>4 digits</strong> under Length. Use it only where the card or device locks after a few wrong tries. 6 digits are 64 times harder to guess.</p>
       <h3>Does KGEN save my PINs?</h3>
-      <p>No. The History list lives only in this tab's memory and disappears when you reload or close the page. You can also switch History off.</p>
+      <p>No. History is kept only in this tab and is gone when you reload or close it.</p>
       <h3>Can I use a PIN as a website password?</h3>
-      <p>Better not. Digits alone are weak for their length; a random password or a passphrase is stronger and just as quick to copy.</p>
+      <p>Better not. Digits alone are weak for their length.</p>
 
       <p style="margin-top:18px;">More tools: <a href="/">Password Generator</a> · <a href="/passphrase-generator/">Passphrase Generator</a> · <a href="/pin-generator/">PIN Generator</a> · <a href="/bip39-generator/">BIP-39 Mnemonic Generator</a></p>
     </section>
@@ -290,12 +281,12 @@
 
   <footer class="footer">
     <a class="footer-link" href="/help/">Help</a> · Guides: <a class="footer-link" href="/passphrase-generator/">Passphrases</a> · <a class="footer-link" href="/pin-generator/">PINs</a> · <a class="footer-link" href="/bip39-generator/">BIP-39</a><br>
-    © 2026 KGEN.DEV · v1.25.0<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
+    © 2026 KGEN.DEV · v1.25.1<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
   </footer>
 
-  <script src="../words.js?v=1.25.0"></script>
-  <script src="../bip39-wordlist.js?v=1.25.0"></script>
-  <script src="../generator.js?v=1.25.0"></script>
-  <script src="../main.js?v=1.25.0"></script>
+  <script src="../words.js?v=1.25.1"></script>
+  <script src="../bip39-wordlist.js?v=1.25.1"></script>
+  <script src="../generator.js?v=1.25.1"></script>
+  <script src="../main.js?v=1.25.1"></script>
 </body>
 </html>

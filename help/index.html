@@ -28,7 +28,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" type="image/png" href="../logo.png" />
   <link rel="apple-touch-icon" href="../icon-192.png" />
-  <link rel="stylesheet" href="../styles.css?v=1.25.0" />
+  <link rel="stylesheet" href="../styles.css?v=1.25.1" />
 
   <script type="application/ld+json">
   {
@@ -70,7 +70,6 @@
       </div>
       <ol class="article">
         <li><a href="#quick-start">Quick start</a></li>
-        <li><a href="#tools">The generator and its guides</a></li>
         <li><a href="#settings">Settings</a></li>
         <li><a href="#strength">Strength, bits and crack time</a></li>
         <li><a href="#copy-history">Copy, Batch, History and shortcuts</a></li>
@@ -83,27 +82,13 @@
 
     <section class="panel article" id="quick-start" aria-labelledby="h-quick">
       <h2 id="h-quick">Quick start</h2>
-      <p>KGEN creates strong passwords right inside your browser. Nothing is sent anywhere, nothing is stored, and you don't need an account.</p>
+      <p>KGEN creates passwords in your browser. Nothing is sent or stored.</p>
       <ol>
-        <li>Open <a href="/">kgen.dev</a> — a password is already generated for you.</li>
-        <li>Pick a <strong>Format</strong> and <strong>Length</strong> if you want something different, then press <strong>Generate</strong>.</li>
-        <li>Press <strong>Copy</strong> (or tap the password) and paste it where you need it.</li>
+        <li>Open <a href="/">kgen.dev</a>. A password is ready.</li>
+        <li>For another one, pick a <strong>Format</strong> and <strong>Length</strong>, then press <strong>Generate</strong>.</li>
+        <li>Press <strong>Copy</strong> or tap the password.</li>
       </ol>
-      <p>For important accounts, choose a length that shows <strong>Strong</strong> or <strong>Very Strong</strong>.</p>
-    </section>
-
-    <section class="panel article" id="tools" aria-labelledby="h-tools">
-      <h2 id="h-tools">The generator and its guides</h2>
-      <p>The <a href="/">main page</a> does everything: pick what you need under <strong>Format</strong>. The other pages are the same generator with a different starting setup and a guide to that format.</p>
-      <table>
-        <thead><tr><th>Page</th><th>Opens with</th><th>Best for</th></tr></thead>
-        <tbody>
-          <tr><td><a href="/">Password Generator</a></td><td>18-character Random password</td><td>Everything — all formats in one place</td></tr>
-          <tr><td><a href="/passphrase-generator/">Passphrase Generator</a></td><td>8 random words</td><td>Passwords you need to remember and type by hand</td></tr>
-          <tr><td><a href="/pin-generator/">PIN Generator</a></td><td>6-digit PIN</td><td>Phones, door codes and anything that accepts digits only</td></tr>
-          <tr><td><a href="/bip39-generator/">BIP-39 Mnemonic Generator</a></td><td>24-word recovery phrase</td><td>Cryptocurrency wallet seed phrases</td></tr>
-        </tbody>
-      </table>
+      <p>Guides: <a href="/passphrase-generator/">Passphrases</a> · <a href="/pin-generator/">PINs</a> · <a href="/bip39-generator/">BIP-39</a></p>
     </section>
 
     <section class="panel article" id="settings" aria-labelledby="h-settings">
@@ -111,38 +96,37 @@
 
       <h3>Format</h3>
       <ul>
-        <li><strong>Random</strong> — the default, and the strongest for its length. Capital letters, small letters, digits and symbols in no fixed position, with at least one of each and at least two symbols (from <code>- @ _ $ # % &amp; * !</code>). The first character is always a letter or digit, because some sites reject a symbol there. Best when you copy and paste, or keep it in a password manager.</li>
-        <li><strong>Grouped</strong> — characters in groups of three, like <code>K5m-G8r-F4z</code>. Easier to read, type and check by hand than Random, but weaker at the same length. No letter or digit appears twice (K and k count as the same letter).</li>
-        <li><strong>Passphrase</strong> — real English words. Choose a mode:
+        <li><strong>Random</strong> — capital letters, small letters, digits and at least two symbols (<code>- @ _ $ # % &amp; * !</code>) in random order. The strongest for its length.</li>
+        <li><strong>Grouped</strong> — groups of three (example: <code class="nb">K5m-G8r-F4z</code>). Easier to read than Random, but weaker at the same length. No letter or digit repeats.</li>
+        <li><strong>Passphrase</strong> — English words, in two modes:
           <ul>
-            <li><strong>Random</strong> — unrelated common English words. No word repeats.</li>
-            <li><strong>Story</strong> — little scenes you can picture, built as adjective · noun · verb · adjective · noun, e.g. <code>tiny elephant forgot purple umbrella</code>. Much easier to remember.</li>
+            <li><strong>Random</strong> — unrelated words. No word repeats.</li>
+            <li><strong>Story</strong> — words that read like a short sentence (example: <code>tiny elephant forgot purple umbrella</code>). Easier to remember.</li>
           </ul>
         </li>
-        <li><strong>PIN</strong> — digits only (2–9), for places that accept numbers only: 4, 6, 12, 18 or 24 digits.</li>
-        <li><strong>BIP-39</strong> — a recovery phrase for a cryptocurrency wallet (see <a href="#bip39">below</a>).</li>
+        <li><strong>PIN</strong> — 4, 6, 12, 18 or 24 digits (2–9).</li>
+        <li><strong>BIP-39</strong> — a crypto wallet recovery phrase (see <a href="#bip39">below</a>).</li>
       </ul>
       <p>Random and Grouped leave out look-alike characters (<code>0 1 i I l L o O</code>).</p>
 
       <h3>Length</h3>
-      <p>Longer is stronger. What each length means depends on the format — see the <a href="#strength">strength table</a>.</p>
+      <p>Longer is stronger. See the <a href="#strength">table</a> for each format.</p>
 
       <h3>Separator</h3>
-      <p>The character placed between groups or words: Dash, At, Underscore, Dollar, Space, None, more symbols, or any single character you type under <em>Custom</em>. Use it to meet a website's password rules (for example "must contain a symbol"). Changing it only changes the look of the current password — it doesn't create a new one and doesn't change its strength. Random and BIP-39 don't use a separator, so the setting is hidden for them.</p>
+      <p>The character between groups or words. Pick one from the list or type your own under <em>Custom</em>. Changing it keeps the same password and strength. Random and BIP-39 have no separator.</p>
     </section>
 
     <section class="panel article" id="strength" aria-labelledby="h-strength">
       <h2 id="h-strength">Strength, bits and crack time</h2>
-      <p>Under every password KGEN shows three things, for example <em>Strong · 106.8 bits · Crack time: Longer than the age of the universe</em>.</p>
       <ul>
-        <li><strong>Bits</strong> measure how many different passwords the generator could have produced. Each extra bit doubles an attacker's work. KGEN calculates this exactly from how the password is built — not from what it looks like — and assumes the attacker knows exactly how KGEN works. So the number is honest, not flattering.</li>
-        <li><strong>Label</strong>: below 28 bits Very Weak · 28–35 Weak · 36–59 Good · 60–127 Strong · 128 and above Very Strong.</li>
-        <li><strong>Crack time</strong> is the average time for an offline attacker making 10 billion guesses per second. It is a rough model, not a guarantee; websites that store passwords properly are far slower to attack.</li>
+        <li><strong>Bits</strong> — how many different passwords the generator could have made. Each extra bit doubles an attacker's work. The number is exact and assumes the attacker knows how KGEN works.</li>
+        <li><strong>Label</strong> — below 28 bits Very Weak · 28–35 Weak · 36–59 Good · 60–127 Strong · 128 and above Very Strong.</li>
+        <li><strong>Crack time</strong> — the average time at 10 billion guesses per second. A rough model, not a guarantee.</li>
       </ul>
       <table class="nowrap-table">
         <thead><tr><th>Format</th><th>Short</th><th>Medium</th><th>Long</th><th>Ultra</th></tr></thead>
         <tbody>
-          <tr><td>Random</td><td>6 chars<br><span class="muted">31.2 bits</span></td><td>12 chars<br><span class="muted">70.1 bits</span></td><td>18 chars<br><span class="muted">106.8 bits</span></td><td>24 chars<br><span class="muted">143 bits</span></td></tr>
+          <tr><td>Random</td><td>6 chars<br><span class="muted">30.7 bits</span></td><td>12 chars<br><span class="muted">69.8 bits</span></td><td>18 chars<br><span class="muted">106.5 bits</span></td><td>24 chars<br><span class="muted">142.7 bits</span></td></tr>
           <tr><td>Grouped</td><td>6 chars<br><span class="muted">23.5 bits</span></td><td>12 chars<br><span class="muted">44.9 bits</span></td><td>18 chars<br><span class="muted">63.5 bits</span></td><td>24 chars<br><span class="muted">77.5 bits</span></td></tr>
           <tr><td>Passphrase · Random</td><td>4 words<br><span class="muted">35.5 bits</span></td><td>8 words<br><span class="muted">70.9 bits</span></td><td>12 words<br><span class="muted">106.2 bits</span></td><td>24 words<br><span class="muted">212.0 bits</span></td></tr>
           <tr><td>Passphrase · Story</td><td>5 words<br><span class="muted">34.7 bits</span></td><td>10 words<br><span class="muted">69.3 bits</span></td><td>15 words<br><span class="muted">104.0 bits</span></td><td>25 words<br><span class="muted">173.3 bits</span></td></tr>
@@ -150,57 +134,56 @@
           <tr><td>BIP-39</td><td>12 words<br><span class="muted">128 bits</span></td><td>18 words<br><span class="muted">191.9 bits</span></td><td>24 words<br><span class="muted">255.8 bits</span></td><td>—</td></tr>
         </tbody>
       </table>
-      <p>Rule of thumb: everyday accounts → at least 60 bits (Strong). Your password-manager master password, email or computer login → aim for 100 bits or more. A PIN can also be 4 digits (12 bits): use that only where nothing longer is accepted and the device locks after a few wrong tries.</p>
+      <p>A 4-digit PIN is 12 bits: use it only where the device locks after a few wrong tries.</p>
     </section>
 
     <section class="panel article" id="copy-history" aria-labelledby="h-copy">
       <h2 id="h-copy">Copy, Batch, History and shortcuts</h2>
       <ul>
-        <li><strong>Copy</strong> — press Copy or tap the password itself. You'll see <em>Copied ✓</em>.</li>
-        <li><strong>Batch × 10</strong> — makes 10 passwords at once and puts them in History, so you can pick one.</li>
-        <li><strong>History</strong> — kept only in this tab's memory. It disappears when you reload or close the page and is never written to your device. Click an entry to copy it, use the bin to remove one, <em>Copy All</em> to copy the whole list with numbers (the numbers are not part of the passwords), or <em>Clear History</em>. Untick <em>Save new passwords to History</em> if you don't want a list at all.</li>
+        <li><strong>Copy</strong> — press Copy or tap the password.</li>
+        <li><strong>Batch × 10</strong> — makes 10 passwords and puts them in History.</li>
+        <li><strong>History</strong> — kept only in this tab and gone when you reload or close it. Click an entry to copy it. <em>Copy All</em> adds numbers; they are not part of the passwords.</li>
       </ul>
-      <p><strong>Keyboard shortcuts</strong> — for a desktop or laptop computer, or an iPad with a keyboard attached. On a phone or tablet without a keyboard, just tap the buttons.</p>
+      <p><strong>Keyboard shortcuts</strong> — on a computer, or an iPad with a keyboard.</p>
       <table>
         <thead><tr><th>Key</th><th>Action</th></tr></thead>
         <tbody>
           <tr><td><kbd>G</kbd></td><td>Generate a new password</td></tr>
           <tr><td><kbd>C</kbd></td><td>Copy the current password</td></tr>
           <tr><td><kbd>B</kbd></td><td>Batch × 10</td></tr>
-          <tr><td><kbd>Tab</kbd> / <kbd>Enter</kbd></td><td>Move through the page and activate buttons — everything works from the keyboard</td></tr>
         </tbody>
       </table>
     </section>
 
     <section class="panel article" id="bip39" aria-labelledby="h-bip39">
       <h2 id="h-bip39">Crypto wallet phrases (BIP-39)</h2>
-      <p>The BIP-39 format creates a standard 12, 18 or 24-word recovery phrase — official 2048-word list, proper checksum — that works with Ledger, Trezor, MetaMask and most other wallets. Whoever has these words has the funds, so KGEN treats them differently:</p>
+      <p>A standard 12, 18 or 24-word recovery phrase that works with Ledger, Trezor, MetaMask and most other wallets. <strong>Whoever has these words has the funds.</strong></p>
       <ul>
-        <li>They are <strong>never saved to History</strong> — not even on request.</li>
-        <li><strong>Batch is turned off</strong>: one phrase at a time.</li>
-        <li>A red warning reminds you to write the words down by hand and keep them offline — no screenshots, no cloud storage.</li>
+        <li>Never saved to History, and Batch is off.</li>
+        <li>Write the words down by hand and keep them offline: no screenshots, no cloud storage.</li>
+        <li>Load the page, switch off your internet, then generate. Safest of all is a phrase your hardware wallet creates itself.</li>
       </ul>
-      <p>The safest seed is one your hardware wallet creates itself. If you use KGEN, load the page, switch off your internet, then generate. No legitimate service will ever ask you for your recovery phrase — and KGEN never will. Read more on the <a href="/bip39-generator/">BIP-39 page</a>.</p>
+      <p>No legitimate service will ever ask for your recovery phrase. More on the <a href="/bip39-generator/">BIP-39 page</a>.</p>
     </section>
 
     <section class="panel article" id="privacy" aria-labelledby="h-privacy">
       <h2 id="h-privacy">Privacy — and how to verify it</h2>
-      <p>KGEN's promise is simple: your passwords never leave your device. You don't have to take our word for it.</p>
+      <p>Your passwords never leave your device. You can check it yourself.</p>
       <table>
         <thead><tr><th>What KGEN does</th><th>How you can check</th></tr></thead>
         <tbody>
-          <tr><td>Generates passwords on your device with the browser's cryptographically secure random generator (<code>crypto.getRandomValues</code>), so every choice is equally likely</td><td>Load the page, switch off Wi-Fi, keep generating — it still works</td></tr>
-          <tr><td>Blocks itself from the network: a strict Content-Security-Policy (<code>connect-src 'none'</code>) tells your browser to refuse any connection the page tries to make</td><td>On a computer press F12 → Network, then generate passwords: no requests appear</td></tr>
-          <tr><td>Stores nothing: no cookies, no local storage, no database</td><td>Reload the page — History is empty</td></tr>
-          <tr><td>Tracks nothing: no analytics, no ads, no third-party scripts</td><td>The Network tab shows no third-party requests</td></tr>
-          <tr><td>Publishes its code: a few plain JavaScript files with no build step, on <a href="https://github.com/kgendev/kgen" rel="noopener">GitHub</a></td><td>Compare <a href="/generator.js"><code>generator.js</code></a>, the exact file your browser runs, with the copy on GitHub</td></tr>
+          <tr><td>Generates on your device with the browser's secure random generator (<code>crypto.getRandomValues</code>)</td><td>Load the page, switch off Wi-Fi, keep generating</td></tr>
+          <tr><td>Cannot send data: the page's security policy (<code>connect-src 'none'</code>) makes your browser refuse any connection</td><td>On a computer press F12 → Network, then generate: no requests</td></tr>
+          <tr><td>Stores no passwords and sets no cookies</td><td>Reload: History is empty</td></tr>
+          <tr><td>No analytics, ads or third-party scripts</td><td>Network tab: no third-party requests</td></tr>
+          <tr><td>Publishes its code on <a href="https://github.com/kgendev/kgen" rel="noopener">GitHub</a></td><td>Compare <a href="/generator.js"><code>generator.js</code></a>, the file your browser runs, with the copy there</td></tr>
         </tbody>
       </table>
     </section>
 
     <section class="panel article" id="offline" aria-labelledby="h-offline">
       <h2 id="h-offline">Install and use offline</h2>
-      <p>The first time you open KGEN, you need an internet connection so the page can load. After that, you can disconnect and keep using it offline. You can also install it like an app:</p>
+      <p>The first visit needs an internet connection. After that KGEN works offline. To install it like an app:</p>
       <ul>
         <li><strong>iPhone / iPad</strong> — in Safari tap Share → <em>Add to Home Screen</em>.</li>
         <li><strong>Android</strong> — in Chrome open the menu → <em>Install app</em>.</li>
@@ -211,26 +194,22 @@
     <section class="panel article" id="faq" aria-labelledby="h-faq">
       <h2 id="h-faq">FAQ</h2>
       <h3>Is KGEN free?</h3>
-      <p>Yes — free for personal and professional use, with no account and no limits.</p>
+      <p>Yes, for personal and professional use.</p>
       <h3>Is KGEN open source?</h3>
-      <p>Not in the usual sense. The code is public on <a href="https://github.com/kgendev/kgen" rel="noopener">GitHub</a> so anyone can inspect and verify it, but it is source-available (view-only): you may read and run it to check it, not copy or republish it. The website itself is free for everyone to use.</p>
-      <h3>Why does a Grouped password never repeat a character?</h3>
-      <p>To make it easy to read aloud or copy by hand. It doesn't add security — it reduces the number of possible passwords, most noticeably at the longer lengths — and the strength shown already accounts for that. For more strength, choose Random or a longer length.</p>
+      <p>It is source-available (view-only): you may read and run the code on <a href="https://github.com/kgendev/kgen" rel="noopener">GitHub</a> to check it, but not copy or republish it.</p>
       <h3>Can I check how strong my own password is?</h3>
-      <p>Not here, on purpose: a password you type into any website is no longer only yours. Every password KGEN creates already shows its exact strength. If you want a second opinion from another site, generate a password just for the test and check that one. Then throw it away and generate a new one with the same settings: it has the same strength, and nobody else has seen it.</p>
-      <h3>Do I still need a password manager?</h3>
-      <p>Yes, ideally. Let KGEN create strong, unique passwords and let a password manager remember them. A passphrase is a great choice for the one master password you do have to remember.</p>
+      <p>Not here: a password you type into any website is no longer only yours. To test on another site, generate one just for the test, then throw it away and generate a new one with the same settings. The strength is the same.</p>
       <h3>Can a BIP-39 phrase contain the same word twice?</h3>
-      <p>No. In every 12, 18 or 24-word phrase KGEN creates, all the words are different. If a word comes up twice, KGEN discards the whole phrase and draws a new one, so the result is still a standard BIP-39 phrase. (This lowers the strength by 0.2 bits or less, already included in the number shown. Other wallets may repeat a word; those phrases are valid too.)</p>
+      <p>Not in KGEN. If a word comes up twice, the whole phrase is discarded and drawn again, so it is still a standard BIP-39 phrase.</p>
     </section>
 
     </div>
   </main>
 
   <footer class="footer">
-    © 2026 KGEN.DEV · v1.25.0<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
+    © 2026 KGEN.DEV · v1.25.1<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
   </footer>
 
-  <script src="../main.js?v=1.25.0"></script>
+  <script src="../main.js?v=1.25.1"></script>
 </body>
 </html>
