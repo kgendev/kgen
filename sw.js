@@ -1,9 +1,9 @@
-// ====== KGEN sw.js · v1.25.1 · 2026-12-27 ======
+// ====== KGEN sw.js · v1.25.2 · 2026-12-27 ======
 // Offline support. Caches KGEN's own static files so the generator
 // works with no network after the first visit. This worker never
 // sees a generated password: it only serves the app's files.
 // Bump CACHE_VERSION on every release so users get the new files.
-const CACHE_VERSION = "kgen-v1.25.1";
+const CACHE_VERSION = "kgen-v1.25.2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,11 +11,11 @@ const ASSETS = [
   "./pin-generator/",
   "./bip39-generator/",
   "./help/",
-  "./styles.css?v=1.25.1",
-  "./words.js?v=1.25.1",
-  "./bip39-wordlist.js?v=1.25.1",
-  "./generator.js?v=1.25.1",
-  "./main.js?v=1.25.1",
+  "./styles.css?v=1.25.2",
+  "./words.js?v=1.25.2",
+  "./bip39-wordlist.js?v=1.25.2",
+  "./generator.js?v=1.25.2",
+  "./main.js?v=1.25.2",
   "./logo.png",
   "./icon-192.png",
   "./icon-512.png",
