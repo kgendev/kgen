@@ -33,7 +33,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=1.24.4" />
+  <link rel="stylesheet" href="styles.css?v=1.25.0" />
   <style>
     /* History panel — inline to ensure correct rendering */
     #history_list {
@@ -78,10 +78,10 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "KGEN",
-    "softwareVersion": "1.24.4",
+    "softwareVersion": "1.25.0",
     "operatingSystem": "Windows, macOS, Linux, iOS, Android",
     "applicationCategory": "SecurityApplication",
-    "description": "KGEN is a client-side password generator that runs entirely in your browser and works offline. No storage, no tracking, no server. Generate grouped passwords, passphrases, PINs and BIP-39 mnemonics.",
+    "description": "KGEN is a client-side password generator that runs entirely in your browser and works offline. No storage, no tracking, no server. Generate random and grouped passwords, passphrases, PINs and BIP-39 mnemonics.",
     "url": "https://kgen.dev/",
     "image": "https://kgen.dev/preview.png",
     "offers": {
@@ -127,7 +127,8 @@
       <fieldset class="radio-group">
         <legend class="group-title">Format</legend>
         <div class="format-row">
-          <label><input type="radio" name="selecttype" value="group" checked> Grouped</label>
+          <label><input type="radio" name="selecttype" value="mixed" checked> Random</label>
+          <label><input type="radio" name="selecttype" value="group"> Grouped</label>
           <label><input type="radio" name="selecttype" value="words"> Passphrase</label>
           <label><input type="radio" name="selecttype" value="numeric"> PIN</label>
           <label><input type="radio" name="selecttype" value="bip39"> BIP-39</label>
@@ -150,11 +151,13 @@
       <div class="setting-group">
         <fieldset class="radio-group">
           <legend class="group-title">Length</legend>
+          <div class="length-row">
           <label id="len-label0-row" style="display:none;"><input type="radio" name="selectlength" value="length0"> <span>4 digits</span></label>
           <label><input type="radio" name="selectlength" value="length1"> <span id="len-label1">Short — 6 chars</span></label>
           <label><input type="radio" name="selectlength" value="length2"> <span id="len-label2">Medium — 12 chars</span></label>
           <label><input type="radio" name="selectlength" value="length3" checked> <span id="len-label3">Long — 18 chars</span></label>
           <label id="len-label4-row"><input type="radio" name="selectlength" value="length4"> <span id="len-label4">Ultra — 24 chars</span></label>
+          </div>
         </fieldset>
       </div>
 
@@ -178,7 +181,7 @@
             <label><input type="radio" name="symbol" value="*">Asterisk</label>
             <label><input type="radio" name="symbol" value="!">Exclamation</label>
           </div>
-          <div class="symbol-row">
+          <div class="symbol-row custom-row">
             <span class="symbol-label">Custom:</span>
             <label><input type="radio" name="symbol" value="custom" aria-label="Custom separator"></label>
             <input type="text" id="symbol_custom" maxlength="1" placeholder="·" inputmode="text" aria-label="Custom separator character" aria-describedby="symbol_custom_hint">
@@ -223,9 +226,9 @@
           <strong id="complexity_text">—</strong>
           <span class="meta-sep">·</span>
           <span id="entropy_text" title="Exact entropy of how this password was generated">—</span>
-          <span class="meta-sep">·</span>
+          <span class="crack-line"><span class="meta-sep">·</span>
           <span class="muted">Crack time<sup>*</sup>:</span>
-          <span id="crack_time_text">—</span>
+          <span id="crack_time_text">—</span></span>
         </div>
       </div>
       <p class="crack-footnote">* Average time for an offline attacker making 10 billion guesses per second who knows exactly how KGEN builds passwords. A rough model, not a guarantee.</p>
@@ -248,12 +251,12 @@
 
   <footer class="footer">
     <a class="footer-link" href="/help/">Help</a> · Guides: <a class="footer-link" href="/passphrase-generator/">Passphrases</a> · <a class="footer-link" href="/pin-generator/">PINs</a> · <a class="footer-link" href="/bip39-generator/">BIP-39</a><br>
-    © 2026 KGEN.DEV · v1.24.4<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
+    © 2026 KGEN.DEV · v1.25.0<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
   </footer>
 
-  <script src="words.js?v=1.24.4"></script>
-  <script src="bip39-wordlist.js?v=1.24.4"></script>
-  <script src="generator.js?v=1.24.4"></script>
-  <script src="main.js?v=1.24.4"></script>
+  <script src="words.js?v=1.25.0"></script>
+  <script src="bip39-wordlist.js?v=1.25.0"></script>
+  <script src="generator.js?v=1.25.0"></script>
+  <script src="main.js?v=1.25.0"></script>
 </body>
 </html>

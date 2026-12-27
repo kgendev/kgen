@@ -1,12 +1,13 @@
-// ====== KGEN generator.js · v1.24.4 · 2026-12-27 ======
+// ====== KGEN generator.js · v1.25.0 · 2026-12-27 ======
 // Original algorithm by the KGEN author (password.html, ~2005).
 // Rewritten for KGEN with modern crypto APIs and grouped A9b format.
 //
 // Core design principles:
-//   1. No character repeats — same letter or digit never appears twice
+//   1. No character repeats in Grouped — same letter or digit never appears twice
 //   2. Case-insensitive uniqueness — K and k count as the same letter
 //   3. Exclude ambiguous chars: 0, 1, I, L, O, i, l, o
-//   4. Grouped A9b format (e.g. K5m-G8r-F4z) for human readability
+//   4. Random (default) for maximum strength; Grouped A9b (e.g. K5m-G8r-F4z)
+//      for human readability
 //   5. All generation happens client-side — nothing sent to any server
 
 // ── Current password (used by click-to-copy on password box) ──
@@ -20,8 +21,7 @@ let currentLengthKey = "";  // length at time of last generation
 const UPPER_POOL       = "ABCDEFGHJKMNPQRSTUVWXYZ"; // excludes I, L, O
 const LOWER_POOL       = "abcdefghjkmnpqrstuvwxyz"; // excludes i, l, o
 const DIGIT_POOL       = "23456789";                 // excludes 0, 1
-const MIXED_POOL       = UPPER_POOL + LOWER_POOL + DIGIT_POOL;
-const EXTRA_SYMBOL_POOL = "!@$#%^&*";
+const SYMBOL_POOL      = "-@_$#%&*!";                // same nine symbols as the Separator list
 
 // ── Group counts per length setting ─────────────────────────────
 // Each A9b group = 3 chars (e.g. K5m). Total chars = groups × 3.
@@ -31,6 +31,15 @@ const GROUP_UNIT_COUNT = {
   length3: 6, // 6 groups = 18 chars
   length4: 8, // 8 groups = 24 chars
 };
+
+// ── Random format: characters per length, and the minimum of each kind ──
+const RANDOM_LENGTHS = { length1: 6, length2: 12, length3: 18, length4: 24 };
+const RANDOM_CLASSES = [
+  { pool: UPPER_POOL,  min: 1 },
+  { pool: LOWER_POOL,  min: 1 },
+  { pool: DIGIT_POOL,  min: 1 },
+  { pool: SYMBOL_POOL, min: 2 },
+];
 
 // ── PIN digits per length setting (length0 exists for PIN only) ──
 const PIN_LENGTHS = { length0: 4, length1: 6, length2: 12, length3: 18, length4: 24 };
@@ -127,13 +136,13 @@ function getSelected(name, fallback) {
 // BIP-39 is its own choice in the Format row. Internally it is a word
 // list too, so it is handled as type "words" with mode "crypto".
 function getTypeKey() {
-  const v = getSelected("selecttype", "group");
+  const v = getSelected("selecttype", "mixed");
   return v === "bip39" ? "words" : v;
 }
 
-// Passphrase → random / story. BIP-39 → crypto. Grouped and PIN → "".
+// Passphrase → random / story. BIP-39 → crypto. Random, Grouped and PIN → "".
 function getModeKey(typeKey) {
-  if (getSelected("selecttype", "group") === "bip39") return "crypto";
+  if (getSelected("selecttype", "mixed") === "bip39") return "crypto";
   if (typeKey === "words") return getSelected("passphrasemode", "random");
   return "";
 }
@@ -184,20 +193,19 @@ function generateGroupedPassword(lengthKey) {
   return groups; // returns array
 }
 
-// ── Generate mixed password (no grouping) ────────────────────────
-// Used internally; not exposed in current UI.
-function generateMixedPassword(lengthKey, separator) {
-  const lenMap = { length1: 6, length2: 12, length3: 18, length4: 24 };
-  const count = lenMap[lengthKey] || 18;
-
-  const letterCount = Math.min(count, LOWER_POOL.length);
-  const bases   = uniqueLetterBases(letterCount);
-  const letters = bases.map(ch => randIndex(2) === 0 ? ch.toUpperCase() : ch.toLowerCase());
-  const remaining = count - letters.length;
-  const digits  = remaining > 0 ? uniqueCharsFromPool(DIGIT_POOL, Math.min(remaining, DIGIT_POOL.length)) : [];
-  const raw = shuffleArray(letters.concat(digits)).slice(0, count).join("");
-  if (!separator) return raw;
-  return raw.match(/.{1,3}/g).join(separator);
+// ── Generate Random password (default format) ────────────────────
+// Every position is drawn independently from all 63 characters, so nothing
+// has a fixed place. If a kind is missing, there are fewer than two symbols
+// or the first character is a symbol (some sites reject that), the whole password is redrawn; no character is ever patched in,
+// so every valid password stays equally likely.
+function generateRandomPassword(lengthKey) {
+  const count = RANDOM_LENGTHS[lengthKey] || 18;
+  const pool  = RANDOM_CLASSES.map(c => c.pool).join("");
+  for (;;) {
+    const chars = Array.from({ length: count }, () => pool[randIndex(pool.length)]);
+    const ok = !SYMBOL_POOL.includes(chars[0]) && RANDOM_CLASSES.every(c => chars.filter(ch => c.pool.includes(ch)).length >= c.min);
+    if (ok) return chars; // returns array
+  }
 }
 
 // ── Generate Story passphrase (vivid scene) ──────────────────────
@@ -297,6 +305,10 @@ async function generateCryptoMnemonic(lengthKey) {
 // that happen to appear. This is the honest number: an attacker who
 // knows KGEN's format only has to search this space.
 //
+//   Mixed (the Random format): every string of n characters from the 63
+//             allowed ones that has the required minimum of each kind and
+//             does not start with a symbol
+//             → log2(number of such strings), counted exactly
 //   Grouped (n groups): 2n distinct letter bases out of 23, ordered
 //                       (case is fixed by position) × n distinct digits
 //                       out of 8, ordered  → log2(P(23,2n) · P(8,n))
@@ -312,6 +324,33 @@ function log2Perm(n, k) {
   let bits = 0;
   for (let i = 0; i < k; i++) bits += Math.log2(n - i);
   return bits;
+}
+
+// Random passwords of n characters: all strings that meet the minimums, less
+// those starting with a symbol (that symbol × a rest needing one fewer).
+function countRandomPasswords(n) {
+  const rest = RANDOM_CLASSES.map(c => c.pool === SYMBOL_POOL ? { pool: c.pool, min: c.min - 1 } : c);
+  return countStrings(n, RANDOM_CLASSES) - SYMBOL_POOL.length * countStrings(n - 1, rest);
+}
+
+// How many strings of n characters have the minimum of each kind in classes.
+// ways[i] = arrangements of i characters using the kinds handled so far;
+// adding k characters of the next kind: choose their places × pick them.
+function countStrings(n, classes) {
+  let ways = [1];
+  for (let i = 1; i <= n; i++) ways[i] = 0;
+  for (const { pool, min } of classes) {
+    const next = new Array(n + 1).fill(0);
+    for (let i = 0; i <= n; i++) {
+      let places = 1; // C(i, k)
+      for (let k = 0; k <= i; k++) {
+        if (k >= min) next[i] += ways[i - k] * places * Math.pow(pool.length, k);
+        places = places * (i - k) / (k + 1);
+      }
+    }
+    ways = next;
+  }
+  return ways[n];
 }
 
 function exactEntropy(typeKey, lengthKey, modeKey) {
@@ -335,6 +374,9 @@ function exactEntropy(typeKey, lengthKey, modeKey) {
     const countMap = { length1: 4, length2: 8, length3: 12, length4: 24 };
     const N = (typeof COMMON_WORDS !== "undefined") ? new Set(COMMON_WORDS).size : 468;
     return log2Perm(N, Math.min(countMap[lengthKey] || 8, N));
+  }
+  if (typeKey === "mixed") {
+    return Math.log2(countRandomPasswords(RANDOM_LENGTHS[lengthKey] || 18));
   }
   // Grouped
   const g = GROUP_UNIT_COUNT[lengthKey] || GROUP_UNIT_COUNT.length3;
@@ -451,6 +493,7 @@ function joinParts(parts, separator, typeKey, modeKey) {
     if (!separator || parts.length === 4) return parts.join("");
     return parts.join("").match(/.{1,3}/g).join(separator);
   }
+  if (typeKey === "mixed") return parts.join(""); // never uses a separator
   const sep = (separator === undefined || separator === null) ? "-" : separator;
   return parts.join(sep);
 }
@@ -485,6 +528,8 @@ async function displayResult() {
       if (mode === "story") parts = generateStoryPassword(lengthKey);
       else if (mode === "crypto") parts = await generateCryptoMnemonic(lengthKey);
       else parts = generateWordPassword(typeof COMMON_WORDS !== "undefined" ? COMMON_WORDS : [], lengthKey);
+    } else if (typeKey === "mixed") {
+      parts = generateRandomPassword(lengthKey);
     } else {
       parts = generateGroupedPassword(lengthKey);
     }
@@ -509,6 +554,7 @@ async function displayResult() {
   showTapHint();
   const pwdTextEl = document.getElementById("password_text");
   if (pwdTextEl) { pwdTextEl.textContent = password; pwdTextEl.style.color = ""; }
+  if (pwdTextEl) pwdTextEl.classList.toggle("is-random", typeKey === "mixed");
   renderStrength(password, typeKey, lengthKey, modeKey);
   const copyBtnEl = document.getElementById("copy_btn");
   if (copyBtnEl) copyBtnEl.textContent = "Copy";
@@ -548,6 +594,8 @@ async function displayBatch() {
           ? generateStoryPassword(lengthKey)
           : generateWordPassword(typeof COMMON_WORDS !== "undefined" ? COMMON_WORDS : [], lengthKey);
         p = joinParts(parts, separator, typeKey, modeKey);
+      } else if (typeKey === "mixed") {
+        p = generateRandomPassword(lengthKey).join("");
       } else {
         parts = generateGroupedPassword(lengthKey);
         p = joinParts(parts, separator, typeKey, modeKey);
@@ -633,6 +681,7 @@ function updateLengthLabels() {
   const typeKey = getTypeKey();
   const modeKey = getModeKey(typeKey);
   const labels = {
+    mixed:   ["Short", "Medium", "Long", "Ultra"],
     group:   ["Short", "Medium", "Long", "Ultra"],
     words:   ["Short", "Medium", "Long", "Ultra"],
     numeric: ["6 digits", "12 digits", "18 digits", "24 digits"],
@@ -747,6 +796,7 @@ function updateSeparatorOptions() {
 // Crypto mnemonics always use a single space separator (wallet
 // convention) so the Separator panel is hidden entirely — it has
 // no effect in this mode and showing it would be misleading.
+// The Random format has no separator either, so it is hidden there too.
 function updateCryptoModeUI() {
   const typeKey = getTypeKey();
   const modeKey = getModeKey(typeKey);
@@ -756,7 +806,7 @@ function updateCryptoModeUI() {
   if (banner) banner.style.display = isCrypto ? "block" : "none";
 
   const separatorPanel = document.getElementById("separator_panel");
-  if (separatorPanel) separatorPanel.style.display = isCrypto ? "none" : "";
+  if (separatorPanel) separatorPanel.style.display = (isCrypto || typeKey === "mixed") ? "none" : "";
 
   // History toggle has no meaning in Crypto mode (never saved): hide it
   // and say so plainly instead, so nobody thinks the phrase was kept.
@@ -847,7 +897,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const modeRowInit = document.getElementById('passphrase_mode_row');
-  if (modeRowInit) modeRowInit.style.display = getSelected("selecttype", "group") === "words" ? "block" : "none";
+  if (modeRowInit) modeRowInit.style.display = getSelected("selecttype", "mixed") === "words" ? "block" : "none";
   updateLengthLabels();
   updateSeparatorOptions();
   updateCryptoModeUI();

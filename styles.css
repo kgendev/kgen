@@ -935,6 +935,19 @@ h1.brand-text .brand-title, h1.brand-text .brand-subtitle{display:block}
 }
 .help-link:hover{background:rgba(37,99,235,.18)}
 .footer{line-height:1.8}
+.crack-line{white-space:nowrap}
+/* Random has no natural break: equal-width characters keep 18 on one line on phones */
+.password-text.is-random{
+  font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight:700; letter-spacing:0;
+  font-size:clamp(17px, 5.7vw, 34px) !important; word-break:break-all;
+}
 @media(max-width:600px){
-  .format-row{display:grid; grid-template-columns:1fr 1fr}
+  /* Format, Length and Separator share the same two columns */
+  .format-row, .length-row{display:grid; grid-template-columns:1fr 1fr; column-gap:14px}
+  .length-row label{margin-right:0}
+  .symbol-row:not(.custom-row){display:grid; grid-template-columns:1fr 1fr; gap:6px 14px}
+  .symbol-row:not(.custom-row) .symbol-label{grid-column:1 / -1}
+  .symbol-row label{padding-left:0; padding-right:0}
+  .crack-line{display:block; margin-top:4px; white-space:normal}
+  .crack-line .meta-sep{display:none}
 }

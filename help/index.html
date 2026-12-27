@@ -28,7 +28,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" type="image/png" href="../logo.png" />
   <link rel="apple-touch-icon" href="../icon-192.png" />
-  <link rel="stylesheet" href="../styles.css?v=1.24.4" />
+  <link rel="stylesheet" href="../styles.css?v=1.25.0" />
 
   <script type="application/ld+json">
   {
@@ -98,7 +98,7 @@
       <table>
         <thead><tr><th>Page</th><th>Opens with</th><th>Best for</th></tr></thead>
         <tbody>
-          <tr><td><a href="/">Password Generator</a></td><td>Grouped password, e.g. <code>K5m-G8r-F4z</code></td><td>Everything — all formats in one place</td></tr>
+          <tr><td><a href="/">Password Generator</a></td><td>18-character Random password</td><td>Everything — all formats in one place</td></tr>
           <tr><td><a href="/passphrase-generator/">Passphrase Generator</a></td><td>8 random words</td><td>Passwords you need to remember and type by hand</td></tr>
           <tr><td><a href="/pin-generator/">PIN Generator</a></td><td>6-digit PIN</td><td>Phones, door codes and anything that accepts digits only</td></tr>
           <tr><td><a href="/bip39-generator/">BIP-39 Mnemonic Generator</a></td><td>24-word recovery phrase</td><td>Cryptocurrency wallet seed phrases</td></tr>
@@ -111,7 +111,8 @@
 
       <h3>Format</h3>
       <ul>
-        <li><strong>Grouped</strong> — characters in groups of three, like <code>K5m-G8r-F4z</code>. Most generators produce strings that are hard to read, type and check; this format is made for people. Look-alike characters (<code>0 1 i I l L o O</code>) are left out, and no letter or digit appears twice (K and k count as the same letter).</li>
+        <li><strong>Random</strong> — the default, and the strongest for its length. Capital letters, small letters, digits and symbols in no fixed position, with at least one of each and at least two symbols (from <code>- @ _ $ # % &amp; * !</code>). The first character is always a letter or digit, because some sites reject a symbol there. Best when you copy and paste, or keep it in a password manager.</li>
+        <li><strong>Grouped</strong> — characters in groups of three, like <code>K5m-G8r-F4z</code>. Easier to read, type and check by hand than Random, but weaker at the same length. No letter or digit appears twice (K and k count as the same letter).</li>
         <li><strong>Passphrase</strong> — real English words. Choose a mode:
           <ul>
             <li><strong>Random</strong> — unrelated common English words. No word repeats.</li>
@@ -121,17 +122,18 @@
         <li><strong>PIN</strong> — digits only (2–9), for places that accept numbers only: 4, 6, 12, 18 or 24 digits.</li>
         <li><strong>BIP-39</strong> — a recovery phrase for a cryptocurrency wallet (see <a href="#bip39">below</a>).</li>
       </ul>
+      <p>Random and Grouped leave out look-alike characters (<code>0 1 i I l L o O</code>).</p>
 
       <h3>Length</h3>
       <p>Longer is stronger. What each length means depends on the format — see the <a href="#strength">strength table</a>.</p>
 
       <h3>Separator</h3>
-      <p>The character placed between groups or words: Dash, At, Underscore, Dollar, Space, None, more symbols, or any single character you type under <em>Custom</em>. Use it to meet a website's password rules (for example "must contain a symbol"). Changing it only changes the look of the current password — it doesn't create a new one and doesn't change its strength.</p>
+      <p>The character placed between groups or words: Dash, At, Underscore, Dollar, Space, None, more symbols, or any single character you type under <em>Custom</em>. Use it to meet a website's password rules (for example "must contain a symbol"). Changing it only changes the look of the current password — it doesn't create a new one and doesn't change its strength. Random and BIP-39 don't use a separator, so the setting is hidden for them.</p>
     </section>
 
     <section class="panel article" id="strength" aria-labelledby="h-strength">
       <h2 id="h-strength">Strength, bits and crack time</h2>
-      <p>Under every password KGEN shows three things, for example <em>Strong · 63.5 bits · Crack time: 21 years</em>.</p>
+      <p>Under every password KGEN shows three things, for example <em>Strong · 106.8 bits · Crack time: Longer than the age of the universe</em>.</p>
       <ul>
         <li><strong>Bits</strong> measure how many different passwords the generator could have produced. Each extra bit doubles an attacker's work. KGEN calculates this exactly from how the password is built — not from what it looks like — and assumes the attacker knows exactly how KGEN works. So the number is honest, not flattering.</li>
         <li><strong>Label</strong>: below 28 bits Very Weak · 28–35 Weak · 36–59 Good · 60–127 Strong · 128 and above Very Strong.</li>
@@ -140,6 +142,7 @@
       <table class="nowrap-table">
         <thead><tr><th>Format</th><th>Short</th><th>Medium</th><th>Long</th><th>Ultra</th></tr></thead>
         <tbody>
+          <tr><td>Random</td><td>6 chars<br><span class="muted">31.2 bits</span></td><td>12 chars<br><span class="muted">70.1 bits</span></td><td>18 chars<br><span class="muted">106.8 bits</span></td><td>24 chars<br><span class="muted">143 bits</span></td></tr>
           <tr><td>Grouped</td><td>6 chars<br><span class="muted">23.5 bits</span></td><td>12 chars<br><span class="muted">44.9 bits</span></td><td>18 chars<br><span class="muted">63.5 bits</span></td><td>24 chars<br><span class="muted">77.5 bits</span></td></tr>
           <tr><td>Passphrase · Random</td><td>4 words<br><span class="muted">35.5 bits</span></td><td>8 words<br><span class="muted">70.9 bits</span></td><td>12 words<br><span class="muted">106.2 bits</span></td><td>24 words<br><span class="muted">212.0 bits</span></td></tr>
           <tr><td>Passphrase · Story</td><td>5 words<br><span class="muted">34.7 bits</span></td><td>10 words<br><span class="muted">69.3 bits</span></td><td>15 words<br><span class="muted">104.0 bits</span></td><td>25 words<br><span class="muted">173.3 bits</span></td></tr>
@@ -212,7 +215,7 @@
       <h3>Is KGEN open source?</h3>
       <p>Not in the usual sense. The code is public on <a href="https://github.com/kgendev/kgen" rel="noopener">GitHub</a> so anyone can inspect and verify it, but it is source-available (view-only): you may read and run it to check it, not copy or republish it. The website itself is free for everyone to use.</p>
       <h3>Why does a Grouped password never repeat a character?</h3>
-      <p>To make it easy to read aloud or copy by hand. It doesn't add security — it reduces the number of possible passwords, most noticeably at the longer lengths — and the strength shown already accounts for that. For more strength, choose a longer length or a Passphrase.</p>
+      <p>To make it easy to read aloud or copy by hand. It doesn't add security — it reduces the number of possible passwords, most noticeably at the longer lengths — and the strength shown already accounts for that. For more strength, choose Random or a longer length.</p>
       <h3>Can I check how strong my own password is?</h3>
       <p>Not here, on purpose: a password you type into any website is no longer only yours. Every password KGEN creates already shows its exact strength. If you want a second opinion from another site, generate a password just for the test and check that one. Then throw it away and generate a new one with the same settings: it has the same strength, and nobody else has seen it.</p>
       <h3>Do I still need a password manager?</h3>
@@ -225,9 +228,9 @@
   </main>
 
   <footer class="footer">
-    © 2026 KGEN.DEV · v1.24.4<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
+    © 2026 KGEN.DEV · v1.25.0<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
   </footer>
 
-  <script src="../main.js?v=1.24.4"></script>
+  <script src="../main.js?v=1.25.0"></script>
 </body>
 </html>

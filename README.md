@@ -23,6 +23,7 @@ There is no build step: the files in this repository are exactly the files the w
 
 ## Features
 
+- **Random** passwords (default) — upper and lower case, digits and at least two symbols in no fixed position
 - **Grouped** passwords (`K5m-G8r-F4z`) — no look-alike characters, easy to read and copy; no repeated characters
 - **Passphrases** — Random words or memorable Story sentences
 - **PIN** codes — 4 to 24 digits
