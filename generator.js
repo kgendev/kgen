@@ -1,4 +1,4 @@
-// ====== KGEN generator.js · v1.24.3 · 2026-12-27 ======
+// ====== KGEN generator.js · v1.24.4 · 2026-12-27 ======
 // Original algorithm by the KGEN author (password.html, ~2005).
 // Rewritten for KGEN with modern crypto APIs and grouped A9b format.
 //
@@ -778,7 +778,7 @@ function updateCryptoModeUI() {
   const hint = document.getElementById("passphrase_mode_hint");
   if (hint) {
     const hints = {
-      random: "Random unrelated words from a 468-word list. No word repeats.",
+      random: "Random unrelated common English words. No word repeats.",
       story:  "Builds little scenes you can picture: adjective · noun · verb · adjective · noun — e.g. “tiny elephant forgot purple umbrella”.",
     };
     hint.textContent = (typeKey === "words" && hints[modeKey]) ? hints[modeKey] : "";

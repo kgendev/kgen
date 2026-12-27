@@ -28,7 +28,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" type="image/png" href="../logo.png" />
   <link rel="apple-touch-icon" href="../icon-192.png" />
-  <link rel="stylesheet" href="../styles.css?v=1.24.3" />
+  <link rel="stylesheet" href="../styles.css?v=1.24.4" />
 
   <script type="application/ld+json">
   {
@@ -43,20 +43,32 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <p class="help-back"><a href="/">← Back to the generator</a></p>
-
-  <header class="help-hero">
-    <a class="help-brand" href="/" aria-label="KGEN home">KGEN<span>.DEV</span></a>
-    <p class="help-tagline">Your Keys. Your Device. Your Privacy.</p>
-    <h1 class="help-title">Help &amp; User Guide</h1>
+  <header class="header" style="display:flex;justify-content:center;">
+    <a class="brand brand-home" href="/" aria-label="KGEN home">
+      <img class="brand-logo" src="../logo.png" alt="" />
+      <span class="brand-text">
+        <span class="brand-title">KGEN</span>
+        <span class="brand-subtitle">Local Password Generator</span>
+      </span>
+    </a>
   </header>
+
+  <ul class="trust-row" aria-label="Privacy guarantees">
+    <li>✓ 100% in your browser</li>
+    <li>✓ Works offline</li>
+    <li>✓ No account</li>
+    <li>✓ No tracking</li>
+  </ul>
 
   <main class="container" id="main" tabindex="-1">
     <div class="content-wrapper">
 
-    <nav class="panel article help-toc" aria-label="On this page">
-      <h2>On this page</h2>
-      <ol>
+    <nav class="panel app-panel help-toc" aria-label="On this page">
+      <div class="panel-header compact-header">
+        <h1 class="panel-title">Help &amp; User Guide</h1>
+        <a class="help-link" href="/">Back</a>
+      </div>
+      <ol class="article">
         <li><a href="#quick-start">Quick start</a></li>
         <li><a href="#tools">The generator and its guides</a></li>
         <li><a href="#settings">Settings</a></li>
@@ -102,7 +114,7 @@
         <li><strong>Grouped</strong> — characters in groups of three, like <code>K5m-G8r-F4z</code>. Most generators produce strings that are hard to read, type and check; this format is made for people. Look-alike characters (<code>0 1 i I l L o O</code>) are left out, and no letter or digit appears twice (K and k count as the same letter).</li>
         <li><strong>Passphrase</strong> — real English words. Choose a mode:
           <ul>
-            <li><strong>Random</strong> — unrelated words from a list of 468 common words.</li>
+            <li><strong>Random</strong> — unrelated common English words. No word repeats.</li>
             <li><strong>Story</strong> — little scenes you can picture, built as adjective · noun · verb · adjective · noun, e.g. <code>tiny elephant forgot purple umbrella</code>. Much easier to remember.</li>
           </ul>
         </li>
@@ -213,9 +225,9 @@
   </main>
 
   <footer class="footer">
-    © 2026 KGEN.DEV · v1.24.3<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
+    © 2026 KGEN.DEV · v1.24.4<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
   </footer>
 
-  <script src="../main.js?v=1.24.3"></script>
+  <script src="../main.js?v=1.24.4"></script>
 </body>
 </html>
