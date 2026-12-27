@@ -1,4 +1,4 @@
-// ====== KGEN generator.js · v1.24.2 · 2026-12-27 ======
+// ====== KGEN generator.js · v1.24.3 · 2026-12-27 ======
 // Original algorithm by the KGEN author (password.html, ~2005).
 // Rewritten for KGEN with modern crypto APIs and grouped A9b format.
 //
@@ -868,6 +868,12 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+// Escaped HTML in which a line may only break after a separator, so words
+// stay whole. The <wbr> tags are display-only and are never copied.
+function breakAtSeparators(pwd) {
+  return pwd.match(/[A-Za-z0-9]+[^A-Za-z0-9]*|[^A-Za-z0-9]+/g).map(escapeHtml).join("<wbr>");
+}
+
 function historyAutosaveEnabled() {
   const el = document.getElementById("history_autosave");
   return !el || el.checked;
@@ -891,10 +897,10 @@ function updateHistoryUI() {
   const total = passwordHistory.length;
   list.innerHTML = passwordHistory.map((p, i) => {
     const num = total - i;
-    const safe = escapeHtml(p);
+    const safe = breakAtSeparators(p);
     return `<div class="hist-item" role="button" tabindex="0" data-idx="${i}" aria-label="Copy password ${num}">
       <span class="hist-index" style="font-size:12px;color:rgba(255,255,255,0.4);min-width:20px;flex-shrink:0;">${num}</span>
-      <span class="hist-pwd" style="font-family:'Courier New',monospace;font-size:clamp(11px,2.8vw,15px);font-weight:600;color:rgba(255,255,255,0.92);flex:1;word-break:break-all;">${safe}</span>
+      <span class="hist-pwd" style="font-family:'Courier New',monospace;font-size:clamp(11px,2.8vw,15px);font-weight:600;color:rgba(255,255,255,0.92);flex:1;min-width:0;overflow-wrap:anywhere;">${safe}</span>
       <button type="button" class="hist-del" data-idx="${i}" aria-label="Remove password ${num} from history" title="Remove"><span aria-hidden="true">🗑</span></button>
     </div>`;
   }).join('');
@@ -924,10 +930,11 @@ function deleteHistoryItem(el) {
   if (items.length) items[Math.min(idx, items.length - 1)].focus();
 }
 
-// Copy every history entry (oldest first, one per line)
+// Copy every history entry (oldest first), numbered as on screen, with a
+// blank line between entries so wrapped passphrases are easy to tell apart
 function copyAllHistory() {
   if (!passwordHistory.length) return;
-  const text = passwordHistory.slice().reverse().join("\n");
+  const text = passwordHistory.slice().reverse().map((p, i) => `${i + 1}. ${p}`).join("\n\n");
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text).catch(() => fallbackCopyRaw(text));
   } else {
@@ -948,7 +955,6 @@ function copyHistoryItem(el) {
   announce("Password copied to clipboard");
 
   const pwdSpan  = el.querySelector('.hist-pwd');
-  const original = pwdSpan.textContent;
 
   // Show feedback immediately — don't wait for clipboard API promise
   el.style.background  = 'rgba(34,197,94,0.15)';
@@ -958,7 +964,7 @@ function copyHistoryItem(el) {
   setTimeout(() => {
     el.style.background  = 'rgba(255,255,255,0.06)';
     el.style.borderColor = 'rgba(255,255,255,0.11)';
-    pwdSpan.textContent  = original;
+    pwdSpan.innerHTML    = breakAtSeparators(pwd);
     pwdSpan.style.color  = 'rgba(255,255,255,0.92)';
   }, 2000);
 
