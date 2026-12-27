@@ -33,7 +33,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" type="image/png" href="../logo.png" />
   <link rel="apple-touch-icon" href="../icon-192.png" />
-  <link rel="stylesheet" href="../styles.css?v=1.23.1" />
+  <link rel="stylesheet" href="../styles.css?v=1.24.1" />
   <style>
     /* History panel — inline to ensure correct rendering */
     #history_list {
@@ -257,6 +257,7 @@
         <li>Creates 128, 192 or 256 bits of entropy with <code>crypto.getRandomValues()</code>.</li>
         <li>Adds a checksum: the first bits of the entropy's SHA-256 hash (4, 6 or 8 bits).</li>
         <li>Splits the result into 11-bit numbers and looks each one up in the official 2048-word BIP-39 English list.</li>
+        <li>If any word appears twice, discards the whole phrase and starts again with new random bits.</li>
       </ol>
       <p>The implementation has been checked against the official BIP-39 test vectors. Everything runs in your browser; the page is technically blocked from making any network request.</p>
       <table>
@@ -271,8 +272,8 @@
       <h2>FAQ</h2>
       <h3>12 or 24 words?</h3>
       <p>Both are secure: 128 bits of entropy is already far beyond any brute-force attack. 24 words is the default on many hardware wallets; 12 words is common in software wallets and quicker to write down. Check which lengths your wallet accepts.</p>
-      <h3>Why does a word appear twice?</h3>
-      <p>That's normal. Words are derived from random bits, so repeats can happen and are part of the standard.</p>
+      <h3>Can the same word appear twice?</h3>
+      <p>No. In every 12, 18 or 24-word phrase KGEN creates, all the words are different. If a word comes up twice, KGEN discards the whole phrase and draws a new one, so the result is still a standard BIP-39 phrase. (This lowers the strength by 0.2 bits or less, already included in the number shown. Other wallets may repeat a word; those phrases are valid too.)</p>
       <h3>Why can't I just pick my own last word?</h3>
       <p>The last word contains the checksum. Wallets use it to detect typos, so only certain last words are valid.</p>
       <h3>Can I add an extra passphrase?</h3>
@@ -286,12 +287,12 @@
 
   <footer class="footer">
     <a class="footer-link" href="/help/">Help</a> · Guides: <a class="footer-link" href="/passphrase-generator/">Passphrases</a> · <a class="footer-link" href="/pin-generator/">PINs</a> · <a class="footer-link" href="/bip39-generator/">BIP-39</a><br>
-    © 2026 KGEN.DEV · v1.23.1<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
+    © 2026 KGEN.DEV · v1.24.1<br>Free for personal and professional use · <a class="footer-link" href="https://github.com/kgendev/kgen" rel="noopener">Source code on GitHub</a> (view-only)
   </footer>
 
-  <script src="../words.js?v=1.23.1"></script>
-  <script src="../bip39-wordlist.js?v=1.23.1"></script>
-  <script src="../generator.js?v=1.23.1"></script>
-  <script src="../main.js?v=1.23.1"></script>
+  <script src="../words.js?v=1.24.1"></script>
+  <script src="../bip39-wordlist.js?v=1.24.1"></script>
+  <script src="../generator.js?v=1.24.1"></script>
+  <script src="../main.js?v=1.24.1"></script>
 </body>
 </html>

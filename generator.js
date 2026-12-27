@@ -1,4 +1,4 @@
-// ====== KGEN generator.js · v1.23.1 · 2026-12-27 ======
+// ====== KGEN generator.js · v1.24.1 · 2026-12-27 ======
 // Original algorithm by the KGEN author (password.html, ~2005).
 // Rewritten for KGEN with modern crypto APIs and grouped A9b format.
 //
@@ -252,32 +252,43 @@ function bytesToBits(bytes) {
   return bits;
 }
 
-async function generateCryptoMnemonic(lengthKey) {
-  const strengthBits = BIP39_STRENGTH_MAP[lengthKey] || 128;
+// Turns entropy into words exactly as the BIP-39 spec defines.
+async function entropyToMnemonic(entropyBytes) {
+  const strengthBits = entropyBytes.length * 8;
   const wordlist = typeof BIP39_WORDLIST !== "undefined" ? BIP39_WORDLIST : null;
   if (!wordlist || wordlist.length !== 2048) {
     throw new Error("BIP-39 wordlist not loaded correctly.");
   }
 
-  // 1. Cryptographically secure entropy
-  const entropyBytes = new Uint8Array(strengthBits / 8);
-  crypto.getRandomValues(entropyBytes);
-
-  // 2. Checksum = first (strengthBits/32) bits of SHA-256(entropy)
+  // 1. Checksum = first (strengthBits/32) bits of SHA-256(entropy)
   const hashBuffer = await crypto.subtle.digest("SHA-256", entropyBytes);
   const hashBytes = new Uint8Array(hashBuffer);
   const checksumBitLen = strengthBits / 32;
 
-  // 3. entropy bits + checksum bits (length always divisible by 11)
+  // 2. entropy bits + checksum bits (length always divisible by 11)
   const allBits = bytesToBits(entropyBytes) + bytesToBits(hashBytes).slice(0, checksumBitLen);
 
-  // 4. Split into 11-bit groups -> word indices -> words
+  // 3. Split into 11-bit groups -> word indices -> words
   const words = [];
   for (let i = 0; i < allBits.length; i += 11) {
     const index = parseInt(allBits.slice(i, i + 11), 2);
     words.push(wordlist[index]);
   }
   return words; // array of 12 / 18 / 24 words
+}
+
+// KGEN only shows phrases in which every word is different. A phrase with a
+// repeated word is discarded whole and drawn again from fresh entropy; words
+// are never swapped, because that would break the checksum. Every result is
+// a standard BIP-39 phrase, and all repeat-free phrases stay equally likely.
+async function generateCryptoMnemonic(lengthKey) {
+  const strengthBits = BIP39_STRENGTH_MAP[lengthKey] || 128;
+  const entropyBytes = new Uint8Array(strengthBits / 8);
+  for (;;) {
+    crypto.getRandomValues(entropyBytes);
+    const words = await entropyToMnemonic(entropyBytes);
+    if (new Set(words).size === words.length) return words;
+  }
 }
 
 // ── Exact entropy of the generator ─────────────────────────────
@@ -292,7 +303,10 @@ async function generateCryptoMnemonic(lengthKey) {
 //   PIN:      8 digits (2-9), repetition allowed  → len × log2(8)
 //   Random:   k distinct words from COMMON_WORDS  → log2(P(N,k))
 //   Story:    [adj noun verb adj noun] per unit   → Σ log2(list size)
-//   Crypto:   BIP-39 entropy fixed by spec (128 / 192 / 256 bits)
+//   Crypto:   BIP-39 entropy (128 / 192 / 256 bits) minus the phrases with
+//             a repeated word, which are never shown: k distinct words out
+//             of 2048 → bits + log2(P(2048,k) / 2048^k)
+//             (about 0.05 / 0.1 / 0.2 bits less)
 // Separators are fixed per password, so they add no entropy.
 function log2Perm(n, k) {
   let bits = 0;
@@ -306,7 +320,9 @@ function exactEntropy(typeKey, lengthKey, modeKey) {
   }
   if (typeKey === "words") {
     if (modeKey === "crypto") {
-      return BIP39_STRENGTH_MAP[lengthKey] || 128;
+      const bits = BIP39_STRENGTH_MAP[lengthKey] || 128;
+      const k = (bits + bits / 32) / 11; // 12 / 18 / 24 words
+      return bits + log2Perm(2048, k) - 11 * k;
     }
     if (modeKey === "story") {
       const a = (typeof STORY_ADJECTIVES !== "undefined") ? STORY_ADJECTIVES.length : 1;
@@ -328,7 +344,8 @@ function exactEntropy(typeKey, lengthKey, modeKey) {
 // Thresholds: <28=Very Weak, 28-35=Weak, 36-59=Good, 60-127=Strong, ≥128=Very Strong
 function estimateStrength(password, typeKey, lengthKey, modeKey) {
   if (!password || password === "generation_error") return { score: 0, label: "Very Weak", entropy: 0 };
-  const entropy = exactEntropy(typeKey, lengthKey, modeKey);
+  // Rounded first, so the label always agrees with the number on screen
+  const entropy = Math.round(exactEntropy(typeKey, lengthKey, modeKey) * 10) / 10;
 
   let label = "Very Weak";
   if (entropy >= 128) label = "Very Strong";
@@ -337,7 +354,7 @@ function estimateStrength(password, typeKey, lengthKey, modeKey) {
   else if (entropy >= 28)  label = "Weak";
 
   const score = Math.max(0, Math.min(100, (entropy / 128) * 100));
-  return { score: Math.round(score * 10) / 10, label, entropy: Math.round(entropy * 10) / 10 };
+  return { score: Math.round(score * 10) / 10, label, entropy };
 }
 
 // ── Map strength label to color ──────────────────────────────────
